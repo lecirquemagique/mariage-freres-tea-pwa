@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "design_only": true,
+  "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
+  "sheet_id": 2040441470,
+  "range": "連携仕様!A1:C23",
+  "previous_registry": {
+    "registry_schema_version": "1",
+    "spec_version": "mf-prod-v98-20261129.1",
+    "runtime_commit": "8ffaf68069840c176d40b423277a86ff9250e062",
+    "gas_version": "98",
+    "spec_commit": "639d9bb3019dedfcb4c0d477658ea068c6daecaf",
+    "spec_url": "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/README.md",
+    "bundle_url": "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/production-baseline.json",
+    "spec_digest": "324448cc9e2d53f73dcff02023351c4cacd5fbd9c978eafd421b1fcbef801f96",
+    "updated_at_utc": "2026-11-29T04:28:21Z",
+    "effective_at_utc": "2026-11-29T04:27:25Z",
+    "last_verified_at_utc": "2026-11-29T04:28:21Z",
+    "approval_status": "approved",
+    "approved_by": "ユーザー（本チャットの共有仕様公開指示）",
+    "approved_at_utc": "2026-11-29T04:23:57.727Z",
+    "deployment_status": "verified",
+    "sheet_registry_status": "verified",
+    "consumer_major": "1",
+    "master_header_digest": "3b3da117f1ff68d07a9674822207cda2b415943ddd7fcb98a2985a12336d274c",
+    "images_policy": "pwa_explicit_only",
+    "legacy_policy": "preserve_unlisted",
+    "sales_policy": "independent",
+    "write_policy": "human_approval_required"
+  },
+  "previous_rows": [
+    [
+      "key",
+      "value",
+      "description"
+    ],
+    [
+      "registry_schema_version",
+      "1",
+      "連携仕様形式"
+    ],
+    [
+      "spec_version",
+      "mf-prod-v98-20261129.1",
+      "共有本番仕様版"
+    ],
+    [
+      "runtime_commit",
+      "8ffaf68069840c176d40b423277a86ff9250e062",
+      "PWA業務コードの基準commit（仕様公開SHAとは別）"
+    ],
+    [
+      "gas_version",
+      "98",
+      "本番GAS版"
+    ],
+    [
+      "spec_commit",
+      "639d9bb3019dedfcb4c0d477658ea068c6daecaf",
+      "共有仕様公開commit"
+    ],
+    [
+      "spec_url",
+      "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/README.md",
+      "固定commitの共有仕様書"
+    ],
+    [
+      "bundle_url",
+      "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/production-baseline.json",
+      "固定commitの契約JSON。headersも同dirから取得"
+    ],
+    [
+      "spec_digest",
+      "324448cc9e2d53f73dcff02023351c4cacd5fbd9c978eafd421b1fcbef801f96",
+      "canonical {baseline,headers} のSHA-256"
+    ],
+    [
+      "updated_at_utc",
+      "2026-11-29T04:28:21Z",
+      "共有情報更新日時UTC"
+    ],
+    [
+      "effective_at_utc",
+      "2026-11-29T04:27:25Z",
+      "本番仕様有効化日時UTC"
+    ],
+    [
+      "last_verified_at_utc",
+      "2026-11-29T04:28:21Z",
+      "GitHub/Sheets照合日時UTC"
+    ],
+    [
+      "approval_status",
+      "approved",
+      "共有仕様の人間承認"
+    ],
+    [
+      "approved_by",
+      "ユーザー（本チャットの共有仕様公開指示）",
+      "本チャットの公開指示に基づく承認"
+    ],
+    [
+      "approved_at_utc",
+      "2026-11-29T04:23:57.727Z",
+      "公開指示の承認記録日時UTC"
+    ],
+    [
+      "deployment_status",
+      "verified",
+      "共有仕様の公開/read-back状態"
+    ],
+    [
+      "sheet_registry_status",
+      "verified",
+      "このtabのread-back状態"
+    ],
+    [
+      "consumer_major",
+      "1",
+      "対応consumer major"
+    ],
+    [
+      "master_header_digest",
+      "3b3da117f1ff68d07a9674822207cda2b415943ddd7fcb98a2985a12336d274c",
+      "master-headers.jsonのcanonical SHA-256"
+    ],
+    [
+      "images_policy",
+      "pwa_explicit_only",
+      "画像はPWA明示依頼のみ"
+    ],
+    [
+      "legacy_policy",
+      "preserve_unlisted",
+      "旧「未掲載」をそのまま保持"
+    ],
+    [
+      "sales_policy",
+      "independent",
+      "掲載状態と販売状態は独立"
+    ],
+    [
+      "write_policy",
+      "human_approval_required",
+      "Master変更には個別根拠と人間承認が必要"
+    ]
+  ],
+  "transition_before_runtime_push": {
+    "registry_schema_version": "1",
+    "spec_version": "mf-prod-v98-20261129.1",
+    "runtime_commit": "8ffaf68069840c176d40b423277a86ff9250e062",
+    "gas_version": "98",
+    "spec_commit": "639d9bb3019dedfcb4c0d477658ea068c6daecaf",
+    "spec_url": "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/README.md",
+    "bundle_url": "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/production-baseline.json",
+    "spec_digest": "324448cc9e2d53f73dcff02023351c4cacd5fbd9c978eafd421b1fcbef801f96",
+    "updated_at_utc": "2026-11-29T04:28:21Z",
+    "effective_at_utc": "2026-11-29T04:27:25Z",
+    "last_verified_at_utc": "2026-11-29T04:28:21Z",
+    "approval_status": "pending",
+    "approved_by": "ユーザー（本チャットの共有仕様公開指示）",
+    "approved_at_utc": "2026-11-29T04:23:57.727Z",
+    "deployment_status": "draft",
+    "sheet_registry_status": "pending",
+    "consumer_major": "1",
+    "master_header_digest": "3b3da117f1ff68d07a9674822207cda2b415943ddd7fcb98a2985a12336d274c",
+    "images_policy": "pwa_explicit_only",
+    "legacy_policy": "preserve_unlisted",
+    "sales_policy": "independent",
+    "write_policy": "human_approval_required"
+  },
+  "transition_after_runtime_readback": {
+    "registry_schema_version": "1",
+    "spec_version": "mf-prod-v98-20261129.2",
+    "runtime_commit": "a0f61d47bda7775a733633c18f63551c64e8e281",
+    "gas_version": "98",
+    "spec_commit": "",
+    "spec_url": "",
+    "bundle_url": "",
+    "spec_digest": "",
+    "updated_at_utc": "2026-11-29T04:28:21Z",
+    "effective_at_utc": "2026-11-29T04:27:25Z",
+    "last_verified_at_utc": "2026-11-29T04:28:21Z",
+    "approval_status": "pending",
+    "approved_by": "",
+    "approved_at_utc": "",
+    "deployment_status": "draft",
+    "sheet_registry_status": "pending",
+    "consumer_major": "1",
+    "master_header_digest": "3b3da117f1ff68d07a9674822207cda2b415943ddd7fcb98a2985a12336d274c",
+    "images_policy": "pwa_explicit_only",
+    "legacy_policy": "preserve_unlisted",
+    "sales_policy": "independent",
+    "write_policy": "human_approval_required"
+  },
+  "final_spec_version": "mf-prod-v98-20261129.2",
+  "final_runtime_commit": "a0f61d47bda7775a733633c18f63551c64e8e281",
+  "final_spec_commit": null,
+  "final_spec_digest": null,
+  "final_digest_rule": "SHA256(canonical({baseline:FINAL_PUBLISHED_BASELINE,headers:master-headers.json}))",
+  "candidate_digest_is_not_final": "31597de77ab4c2bce93335bdfa03a262d5036ca6bf06036230c373fdd2e37505",
+  "finalize_after": [
+    "explicit human publication approval",
+    "published PWA assets match runtime manifest",
+    "GAS v98 compatibility/health verified",
+    "spec commit fixed URLs read back",
+    "published bundle digest recalculated"
+  ],
+  "rollback_to": {
+    "registry_schema_version": "1",
+    "spec_version": "mf-prod-v98-20261129.1",
+    "runtime_commit": "8ffaf68069840c176d40b423277a86ff9250e062",
+    "gas_version": "98",
+    "spec_commit": "639d9bb3019dedfcb4c0d477658ea068c6daecaf",
+    "spec_url": "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/README.md",
+    "bundle_url": "https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/639d9bb3019dedfcb4c0d477658ea068c6daecaf/docs/shared-spec/production-baseline.json",
+    "spec_digest": "324448cc9e2d53f73dcff02023351c4cacd5fbd9c978eafd421b1fcbef801f96",
+    "updated_at_utc": "2026-11-29T04:28:21Z",
+    "effective_at_utc": "2026-11-29T04:27:25Z",
+    "last_verified_at_utc": "2026-11-29T04:28:21Z",
+    "approval_status": "approved",
+    "approved_by": "ユーザー（本チャットの共有仕様公開指示）",
+    "approved_at_utc": "2026-11-29T04:23:57.727Z",
+    "deployment_status": "verified",
+    "sheet_registry_status": "verified",
+    "consumer_major": "1",
+    "master_header_digest": "3b3da117f1ff68d07a9674822207cda2b415943ddd7fcb98a2985a12336d274c",
+    "images_policy": "pwa_explicit_only",
+    "legacy_policy": "preserve_unlisted",
+    "sales_policy": "independent",
+    "write_policy": "human_approval_required"
+  },
+  "news_continue_while_held": true,
+  "master_writes_allowed": false
+}

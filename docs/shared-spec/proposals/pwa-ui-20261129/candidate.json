@@ -1,0 +1,162 @@
+{
+  "proposal_schema_version": 1,
+  "state": "local_candidate_not_production",
+  "spec_version": "mf-prod-v98-20261129.2",
+  "runtime_commit": "a0f61d47bda7775a733633c18f63551c64e8e281",
+  "business_rules_changed": false,
+  "headers_file": "../../master-headers.json",
+  "baseline": {
+    "contract_schema_version": 1,
+    "spec_version": "mf-prod-v98-20261129.2",
+    "recorded_at": "2026-11-29T12:33:38.258Z",
+    "runtime": {
+      "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
+      "github_commit": "a0f61d47bda7775a733633c18f63551c64e8e281",
+      "gas_version": 98,
+      "state": "planned",
+      "verification": "LOCAL RELEASE CANDIDATE. Not deployed or production-verified; replace only after approved publication and read-back."
+    },
+    "master": {
+      "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
+      "sheet_name": "銘柄マスター",
+      "sheet_id": 1747235422,
+      "header_range": "A1:CM1",
+      "column_count": 91,
+      "header_definition_file": "master-headers.json",
+      "key_columns": {
+        "A": "VersionKey",
+        "B": "Tリファレンス番号",
+        "S": "現行ステータス",
+        "X": "茶種タグ",
+        "CI": "Primary Reference",
+        "CJ": "公式掲載状態",
+        "CK": "公式未掲載確認開始日",
+        "CL": "販売状態根拠／出典",
+        "CM": "公式掲載根拠／出典"
+      }
+    },
+    "listing": {
+      "states": [
+        "未確認",
+        "掲載中",
+        "公式掲載なし",
+        "公式掲載終了"
+      ],
+      "legacy_read_values": [
+        "未掲載"
+      ],
+      "legacy_display_unchanged": true,
+      "automatic_legacy_conversion": false,
+      "sales_independent": true,
+      "evidence_column": "公式掲載根拠／出典",
+      "negative_decision_requires_complete_market_evidence_and_human_approval": true,
+      "blocked_fetch_is_unknown": true,
+      "protected_unknown_versions": [
+        "T2215-B01",
+        "T935-B01"
+      ]
+    },
+    "tea_types": {
+      "vocabulary": [
+        "黒茶",
+        "青茶",
+        "緑茶",
+        "白茶",
+        "黄茶",
+        "後発酵茶",
+        "プーアル茶",
+        "抹茶",
+        "ルイボス",
+        "ティザン",
+        "マテ",
+        "インフュージョン"
+      ],
+      "canonical_separator": "、",
+      "middle_dot_is_separator": false,
+      "unknown_terms_not_silently_added": true
+    },
+    "identity": {
+      "exact_version_required": true,
+      "exact_primary_wins": true,
+      "numeric_parent_inference": false,
+      "hybrid_prefixes": [
+        "TFG",
+        "TJC",
+        "TA",
+        "TB",
+        "TC",
+        "TE",
+        "TF",
+        "TP",
+        "TJ"
+      ],
+      "tfbf_separate": true,
+      "preserve_letter_suffixes": true
+    },
+    "research": {
+      "pwa_request_type": "complete_card",
+      "source": "PWA",
+      "exact_existing_version_required": true,
+      "intake_writes_master": false,
+      "unknown_ref_must_not_fake_version": true,
+      "duplicate_and_annual_recheck_policy": "server-controlled; Asia/Tokyo calendar anniversary; unresolved identity/history is held"
+    },
+    "responsibility": {
+      "news_task": "news and product candidate reporting; this contract grants no write permission",
+      "images": "PWA explicit on-demand intents only; separate image worker",
+      "task_must_not_forge_image_intents": true,
+      "automatic_prompt_updates": false,
+      "shared_spec_grants_master_write": false
+    },
+    "sources": [
+      {
+        "path": "backend/official-listing-classification.md",
+        "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      },
+      {
+        "path": "backend/official-listing.gs",
+        "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      },
+      {
+        "path": "backend/tea-type-phase1.md",
+        "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      },
+      {
+        "path": "backend/mf-image-collector.gs",
+        "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      },
+      {
+        "path": "research-request.js",
+        "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      },
+      {
+        "path": "GAS v98 published source manifest",
+        "verification": "9 source hashes matched; on-demand image source is present in GAS even though public-main image worker history is separate"
+      }
+    ],
+    "excluded_development": [
+      "REF difference collector",
+      "local audit canonical guard and CLI fix",
+      "sales review / migration additions in original working tree"
+    ],
+    "artifact_status": {
+      "approval": "pending",
+      "publication": "local_only",
+      "sheets_registry": "see_live_registry",
+      "task_runtime_access": "unverified",
+      "approved_by": "",
+      "approval_recorded_at": null
+    }
+  },
+  "candidate_digest": "31597de77ab4c2bce93335bdfa03a262d5036ca6bf06036230c373fdd2e37505",
+  "master_header_digest": "3b3da117f1ff68d07a9674822207cda2b415943ddd7fcb98a2985a12336d274c",
+  "runtime_assets_sha256_lf": {
+    "index.html": "160b8da34de9a0bfae1cb1e0458fdbd3b02087ae0d1fbde05333d07daa58e4bb",
+    "research-request.js": "574a5c39348e8c7c1a992cf18b109dc1f24a27302aa9cc08e4a2b6545c0e7a98",
+    "service-worker.js": "632cccbc757a528370319a20e042af8546c99f1a11db4be7f8d7842541176dea",
+    "tea-search.js": "f7a9e3944d35d7a5343108c462e0acdda2aa081dcbdc2c5e341eb4bc398627b2",
+    "aroma-filter.js": "311457bc46fca220803ab1a56d01377a3eec5057292621cf203477b102047dc6",
+    "tea-card.js": "2e149d41697b98d9083a3cf84073d1689eb9e877a9e7a2402ed02943c74973b0"
+  },
+  "final_digest_requires_approval_and_actual_readback": true
+}
