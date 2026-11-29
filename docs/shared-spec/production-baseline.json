@@ -1,0 +1,144 @@
+{
+  "contract_schema_version": 1,
+  "spec_version": "mf-prod-v98-20261129.1",
+  "recorded_at": "2026-11-29T04:23:57.727Z",
+  "runtime": {
+    "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
+    "github_commit": "8ffaf68069840c176d40b423277a86ff9250e062",
+    "gas_version": 98,
+    "state": "verified",
+    "verification": "2026-11-29 publication preflight: GAS v98 nine published source hashes matched; API healthy; main 8ffaf680; Master headers and CJ rules read back"
+  },
+  "master": {
+    "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
+    "sheet_name": "銘柄マスター",
+    "sheet_id": 1747235422,
+    "header_range": "A1:CM1",
+    "column_count": 91,
+    "header_definition_file": "master-headers.json",
+    "key_columns": {
+      "A": "VersionKey",
+      "B": "Tリファレンス番号",
+      "S": "現行ステータス",
+      "X": "茶種タグ",
+      "CI": "Primary Reference",
+      "CJ": "公式掲載状態",
+      "CK": "公式未掲載確認開始日",
+      "CL": "販売状態根拠／出典",
+      "CM": "公式掲載根拠／出典"
+    }
+  },
+  "listing": {
+    "states": [
+      "未確認",
+      "掲載中",
+      "公式掲載なし",
+      "公式掲載終了"
+    ],
+    "legacy_read_values": [
+      "未掲載"
+    ],
+    "legacy_display_unchanged": true,
+    "automatic_legacy_conversion": false,
+    "sales_independent": true,
+    "evidence_column": "公式掲載根拠／出典",
+    "negative_decision_requires_complete_market_evidence_and_human_approval": true,
+    "blocked_fetch_is_unknown": true,
+    "protected_unknown_versions": [
+      "T2215-B01",
+      "T935-B01"
+    ]
+  },
+  "tea_types": {
+    "vocabulary": [
+      "黒茶",
+      "青茶",
+      "緑茶",
+      "白茶",
+      "黄茶",
+      "後発酵茶",
+      "プーアル茶",
+      "抹茶",
+      "ルイボス",
+      "ティザン",
+      "マテ",
+      "インフュージョン"
+    ],
+    "canonical_separator": "、",
+    "middle_dot_is_separator": false,
+    "unknown_terms_not_silently_added": true
+  },
+  "identity": {
+    "exact_version_required": true,
+    "exact_primary_wins": true,
+    "numeric_parent_inference": false,
+    "hybrid_prefixes": [
+      "TFG",
+      "TJC",
+      "TA",
+      "TB",
+      "TC",
+      "TE",
+      "TF",
+      "TP",
+      "TJ"
+    ],
+    "tfbf_separate": true,
+    "preserve_letter_suffixes": true
+  },
+  "research": {
+    "pwa_request_type": "complete_card",
+    "source": "PWA",
+    "exact_existing_version_required": true,
+    "intake_writes_master": false,
+    "unknown_ref_must_not_fake_version": true,
+    "duplicate_and_annual_recheck_policy": "server-controlled; Asia/Tokyo calendar anniversary; unresolved identity/history is held"
+  },
+  "responsibility": {
+    "news_task": "news and product candidate reporting; this contract grants no write permission",
+    "images": "PWA explicit on-demand intents only; separate image worker",
+    "task_must_not_forge_image_intents": true,
+    "automatic_prompt_updates": false,
+    "shared_spec_grants_master_write": false
+  },
+  "sources": [
+    {
+      "path": "backend/official-listing-classification.md",
+      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+    },
+    {
+      "path": "backend/official-listing.gs",
+      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+    },
+    {
+      "path": "backend/tea-type-phase1.md",
+      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+    },
+    {
+      "path": "backend/mf-image-collector.gs",
+      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+    },
+    {
+      "path": "research-request.js",
+      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+    },
+    {
+      "path": "GAS v98 published source manifest",
+      "verification": "9 source hashes matched; on-demand image source is present in GAS even though public-main image worker history is separate"
+    }
+  ],
+  "excluded_development": [
+    "uncommitted UI/card/search changes",
+    "REF difference collector",
+    "local audit canonical guard and CLI fix",
+    "sales review / migration additions in original working tree"
+  ],
+  "artifact_status": {
+    "approval": "approved",
+    "publication": "published",
+    "sheets_registry": "see_live_registry",
+    "task_runtime_access": "unverified",
+    "approved_by": "ユーザー（本チャットの共有仕様公開指示）",
+    "approval_recorded_at": "2026-11-29T04:23:57.727Z"
+  }
+}
