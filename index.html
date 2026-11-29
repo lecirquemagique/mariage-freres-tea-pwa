@@ -615,10 +615,32 @@
         padding-bottom:23px
       }
     }
-      .research-actions{margin-top:14px;display:flex;justify-content:flex-end}
-    .research-button,.research-dialog .card-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border:1px solid #79613b;border-radius:6px;font:inherit;font-size:12px;background:#201a12;color:#d8c394;cursor:pointer}
-    .research-button:disabled{opacity:.5;cursor:not-allowed}
-    .research-button:focus-visible,.research-dialog button:focus-visible{outline:2px solid #e9c581;outline-offset:3px}
+  /* Search-first layout; existing filter semantics remain unchanged. */
+    .filters{position:static}
+    .scope-control{border:0;padding:0;margin:16px 0 8px;min-width:0}
+    .scope-control legend{font-size:13px;margin-bottom:8px;color:#eddaa9}
+    .scope-segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #79613b;border-radius:8px;overflow:hidden}
+    .scope-segments label{position:relative;cursor:pointer}
+    .scope-segments input{position:absolute;opacity:0;width:1px;height:1px}
+    .scope-segments span{display:flex;min-height:46px;align-items:center;justify-content:center;font-size:14px;color:#e5d6ba}
+    .scope-segments input:checked+span{background:#d5b477;color:#17120b;font-weight:700}
+    .scope-segments input:focus-visible+span{outline:3px solid #fff;outline-offset:-4px}
+    .advanced-filters{margin:14px 0}
+    summary{cursor:pointer;min-height:44px;padding:10px 0}
+    .advanced-filters>summary{color:#eddaa9}
+    .advanced-filters>summary .hint{display:inline-block;font-size:11px}
+    .detail-filters{margin-top:14px;padding:12px;border:1px solid #514027;border-radius:8px}
+    .detail-filters[hidden]{display:none}
+    .detail-filters .chips{max-height:220px;overflow:auto}
+    .name{display:block;margin:9px 0;overflow-wrap:anywhere}
+    .visuals{margin:12px 0;border-radius:6px;overflow:hidden}
+    .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .card-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #79613b;border-radius:6px;color:#f4dfad;background:#201a12;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
+    .card-button:disabled{opacity:.5;cursor:not-allowed}
+    .card-button:focus-visible,summary:focus-visible{outline:2px solid #e9c581;outline-offset:3px}
+    .missing-info{font-size:12px;color:#c5bca9}
+    .missing-info ul{margin-top:0}
+    #researchNotice:not(:empty){padding:12px 18px;color:#f4dfad}
     .research-button{font-size:12px;padding:8px 11px;min-height:44px;background:transparent;color:#d8c394}
     .research-feedback{font-size:12px;line-height:1.6;color:#ead5ac;overflow-wrap:anywhere}
     .research-dialog{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border:1px solid #947543;border-radius:10px;background:#171511;color:#f1e4cc}
@@ -629,7 +651,34 @@
     .research-dialog .dialog-name{font-size:16px;margin-top:0}
     .research-dialog .dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:20px}
     .research-dialog .confirm-research{background:#d5b477;color:#17120b}
-</style>
+    .sales-badge{white-space:normal}
+    .tea-img[hidden]{display:none}
+    .image-unavailable:not([hidden]){display:flex;align-items:center;justify-content:center;min-height:74px;padding:10px;font-size:11px;color:#c5bca9}
+  /* Card hierarchy: identity, availability, content, missing information, actions. */
+    .card .sales-badges{margin:12px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .card-status{font-size:12px;line-height:1.6;font-weight:600}
+    .status-sale{color:#b7d8b3}.status-waiting{color:#eccc8b}.status-unlisted,.status-unknown{color:#c6bda9}.status-ended{color:#ddb1a6}
+    .old-version{font-size:10px;border:1px solid #64563d;border-radius:3px;padding:1px 5px;color:#bfb39b}
+    .card .card-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:7px;margin:12px 0 0}
+    .card .card-button{font-size:12px;padding:9px 6px}
+    .official-button{background:#d5b477;color:#20180d}
+    .no-official-url{display:flex;align-items:center;justify-content:center;font-size:11px;color:#b1a38a}
+    .card .visuals{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:5px;border:0;background:transparent}
+    .card .visuals.one{grid-template-columns:1fr}
+    .tea-image-slot{position:relative;min-width:0;background:#090908;border-radius:5px;overflow:hidden}
+    .card .tea-img{height:125px;aspect-ratio:auto;object-fit:cover}
+    .card .visuals.one .tea-img{height:145px;object-fit:contain}
+    .image-caption{position:absolute;bottom:5px;left:6px;padding:2px 5px;border-radius:3px;background:#111b;color:#f0e2c7;font-size:10px}
+    .original-image{display:block;margin:-5px 0 10px;text-align:right;font-size:10px;color:#bfb095}
+    .card .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.75;max-height:5.25em;margin:12px 0 0}
+    .card .missing-info{margin-top:15px;padding-top:10px;border-top:1px solid #463822;color:#dfd0b4;font-size:12px;line-height:1.7}
+    .card .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .card .fact{font-size:11px;line-height:1.4;padding:4px 8px;border-radius:12px;background:#282217;border-color:#5f5036;color:#e6d3ad}
+    #list{align-items:start}
+    @media(min-width:900px){
+      #list.wrap{max-width:1480px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+    }
+  </style>
 </head>
 
 <body>
@@ -652,27 +701,44 @@
       <input
         id="q"
         class="search"
-        placeholder="T番号・銘柄名・説明文・香味タグから検索"
+        type="search" aria-label="銘柄を検索" aria-describedby="searchHelp"
+        placeholder="青茶 ヴァニラ、ダージリン 午後…"
       >
       <button id="reset" class="reset" type="button">リセット</button>
     </div>
 
-    <div class="selects">
-      <select id="tea">
-        <option value="">茶種：すべて</option>
-      </select>
-
-      <select id="origin">
-        <option value="">産地：すべて</option>
-      </select>
-    </div>
-
+    <p id="searchHelp" class="hint">言葉をスペースで区切ると、すべてに一致する銘柄を探せます。</p>
+    <fieldset class="scope-control" id="displayScope">
+      <legend>表示範囲</legend>
+      <div class="scope-segments">
+        <label><input type="radio" name="displayScope" value="shopping" checked><span>買い物</span></label>
+        <label><input type="radio" name="displayScope" value="all"><span>すべて</span></label>
+        <label><input type="radio" name="displayScope" value="past"><span>過去・終売</span></label>
+      </div>
+    </fieldset>
+    <p id="salesMigrationNotice" class="sales-migration-notice" hidden>掲載状況を確認中の銘柄も表示しています。</p>
     <div class="section">
       <div class="section-title">
         香り・風味
         <span class="hint">複数選択＝AND</span>
       </div>
       <div id="aromaChips" class="chips"></div>
+      <section id="detailAromaArea" class="detail-filters" hidden aria-labelledby="detailAromaTitle">
+        <div class="section-title" id="detailAromaTitle">詳細香味 <span class="hint">複数選択＝AND</span></div>
+        <div id="detailChips" class="chips"></div>
+      </section>
+    </div>
+
+    <details class="advanced-filters">
+      <summary>条件で絞り込む <span class="hint">茶種・産地・楽しみ方・時間帯</span></summary>
+    <div class="selects">
+      <select id="tea" aria-label="茶種">
+        <option value="">茶種：すべて</option>
+      </select>
+
+      <select id="origin" aria-label="産地">
+        <option value="">産地：すべて</option>
+      </select>
     </div>
 
     <div class="section">
@@ -713,16 +779,7 @@
       <div id="timeChips" class="chips"></div>
     </div>
 
-    <div class="section">
-      <label class="section-title" for="displayScope">表示範囲</label>
-      <select id="displayScope">
-        <option value="shopping" selected>買い物</option>
-        <option value="all">すべて</option>
-        <option value="past">過去・終売</option>
-      </select>
-      <p id="salesMigrationNotice" class="sales-migration-notice" hidden>掲載状況を確認中の銘柄も表示しています。</p>
-    </div>
-
+    </details>
     <div class="meta-row">
       <span id="meta"></span>
       <span id="active" class="active"></span>
@@ -735,8 +792,7 @@
   銘柄データを読み込み中…
 </div>
 
-<main id="list" class="grid wrap"></main>
-
+<div id="researchNotice" class="wrap" role="status" aria-live="polite"></div>
 <dialog id="researchDialog" class="research-dialog" aria-labelledby="researchDialogTitle" aria-describedby="researchDialogMessage">
   <h2 id="researchDialogTitle">情報を補完</h2>
   <p id="researchDialogRef" class="dialog-ref"></p>
@@ -747,18 +803,23 @@
     <button type="button" id="confirmResearch" class="card-button confirm-research">調査依頼する</button>
   </div>
 </dialog>
-<script src="research-request.js"></script>
+<main id="list" class="grid wrap"></main>
+
 <script src="app-config.js"></script>
 <script src="sales-state.js"></script>
+<script src="tea-search.js"></script>
+<script src="tea-card.js"></script>
+<script src="aroma-filter.js"></script>
+<script src="research-request.js"></script>
 
 <script>
 let R=[];
-const researchStates=new Map();
-let researchConfirmation=null;
 let salesMigrationComplete=false;
 let aromaSel=new Set();
 let detailSel=new Set();
 let timeSel='';
+const researchStates=new Map();
+let researchConfirmation=null;
 
 const MAJOR_REGIONS=['ダージリン','アッサム'];
 const TIME_OPTIONS=['朝','昼','午後','夜'];
@@ -802,6 +863,8 @@ const FREE_TEXT_SEARCH_FIELDS=[
 ];
 
 const $=x=>document.getElementById(x);
+const getScope=()=>document.querySelector('input[name="displayScope"]:checked').value;
+const setScope=value=>{document.querySelector('input[name="displayScope"][value="'+value+'"]').checked=true;};
 
 const sp=s=>
   String(s||'')
@@ -1024,6 +1087,7 @@ function chip(label,on,cls,fn){
     (on?' on':'');
 
   b.textContent=label;
+  b.setAttribute('aria-pressed', String(on));
 
   b.onclick=fn;
 
@@ -1109,7 +1173,7 @@ function renderAromaChips(){
 
   uniq(
     R.flatMap(r=>
-      sp(r['香味大分類'])
+      MFAromaFilter.tags(r['香味大分類'], 'major')
     )
   ).forEach(x=>
 
@@ -1125,7 +1189,9 @@ function renderAromaChips(){
             ? aromaSel.delete(x)
             : aromaSel.add(x);
 
+          pruneDetails();
           renderAromaChips();
+          renderDetailChips();
           render();
 
         }
@@ -1138,25 +1204,8 @@ function renderAromaChips(){
 
 
 function availableDetails(){
-  let rows=R;
-
-  if(aromaSel.size){
-    rows=
-      rows.filter(r=>
-        hasAll(
-          r['香味大分類'],
-          aromaSel
-        )
-      );
-  }
-
-  return uniq(
-    rows.flatMap(r=>
-      sp(r['香味詳細タグ'])
-    )
-  );
+  return MFAromaFilter.details(R,aromaSel).map(x=>x.label);
 }
-
 
 function pruneDetails(){
   const allowed=
@@ -1174,56 +1223,20 @@ function pruneDetails(){
 
 function renderDetailChips(){
   const box=$('detailChips');
-
-  if(!box){
-    return;
-  }
-
   box.innerHTML='';
-
-  const vals=
-    availableDetails();
-
-  if(!vals.length){
-
-    const s=
-      document.createElement('span');
-
-    s.className='hint';
-
-    s.textContent=
-      '該当する詳細タグはありません';
-
-    box.appendChild(s);
-
-    return;
-  }
-
-  vals.forEach(x=>
-
-    box.appendChild(
-
-      chip(
-        x,
-        detailSel.has(x),
-        'detail',
-        ()=>{
-
-          detailSel.has(x)
-            ? detailSel.delete(x)
-            : detailSel.add(x);
-
-          renderDetailChips();
-          render();
-
-        }
-      )
-
-    )
-
-  );
+  $('detailAromaArea').hidden=!aromaSel.size;
+  if(!aromaSel.size) return;
+  const vals=MFAromaFilter.details(R,aromaSel);
+  if(!vals.length){box.textContent='該当する詳細タグはありません';return;}
+  vals.forEach(({label})=>{
+    const button=chip(label,detailSel.has(label),'detail',()=>{
+      detailSel.has(label)?detailSel.delete(label):detailSel.add(label);
+      renderDetailChips();render();
+    });
+    button.dataset.tag=label;
+    box.appendChild(button);
+  });
 }
-
 
 function hasSearchCriteria(){
   return Boolean(
@@ -1243,21 +1256,8 @@ function hasSearchCriteria(){
 
 
 function matches(r){
-  if (!MFSalesState.matchesScope(r, $('displayScope').value, salesMigrationComplete)) return false;
-  const q=n(
-    $('q').value
-  );
-
-  if(
-    q &&
-    !n(
-      FREE_TEXT_SEARCH_FIELDS
-        .map(field=>r[field])
-        .join(' ')
-    ).includes(q)
-  ){
-    return false;
-  }
+  if (!MFSalesState.matchesScope(r, getScope(), salesMigrationComplete)) return false;
+  if (!MFTeaSearch.matches(r, $('q').value, FREE_TEXT_SEARCH_FIELDS)) return false;
 
   if($('tea').value){
     const parsedTeaTypes=parseTeaTypes(r['茶種タグ']);
@@ -1316,20 +1316,14 @@ function matches(r){
 
   if(
     aromaSel.size &&
-    !hasAll(
-      r['香味大分類'],
-      aromaSel
-    )
+    !MFAromaFilter.matches(r['香味大分類'],aromaSel,'major')
   ){
     return false;
   }
 
   if(
     detailSel.size &&
-    !hasAll(
-      r['香味詳細タグ'],
-      detailSel
-    )
+    !MFAromaFilter.matches(r['香味詳細タグ'],detailSel,'detail')
   ){
     return false;
   }
@@ -1384,7 +1378,7 @@ function matches(r){
 
 
 function activeText(){
-  const a=['表示範囲:'+({shopping:'買い物',all:'すべて',past:'過去・終売'}[$('displayScope').value]||'買い物')];
+  const a=['表示範囲:'+({shopping:'買い物',all:'すべて',past:'過去・終売'}[getScope()]||'買い物')];
 
   if($('tea').value){
     a.push(
@@ -1397,6 +1391,8 @@ function activeText(){
       $('origin').value
     );
   }
+
+  if(detailSel.size) a.push('詳細:'+ [...detailSel].join('+'));
 
   if(aromaSel.size){
     a.push(
@@ -1436,7 +1432,7 @@ function activeText(){
 
 
 function render(){
-  $('salesMigrationNotice').hidden = salesMigrationComplete || $('displayScope').value !== 'shopping';
+  $('salesMigrationNotice').hidden = salesMigrationComplete || getScope() !== 'shopping';
 
   const a=
     R.filter(matches);
@@ -1460,177 +1456,47 @@ function render(){
 
   $('list').innerHTML=
     a.map(r=>{
-
-      const tags=[
-        r['茶種タグ'],
-        r['産地・国'],
-        r['時間帯タグ']
-      ].flatMap(sp);
-
-      const details=
-        sp(
-          r['香味詳細タグ']
-        );
-
-      const facts=[];
-
-      if(
-        yes(
-          r['ミルクティー推奨']
-        )
-      ){
-        facts.push('ミルク');
-      }
-
-      if(
-        yes(
-          r['燻製茶']
-        )
-      ){
-        facts.push('燻製');
-      }
-
-      if(
-        yes(
-          r['水出し用ブレンド']
-        )
-      ){
-        facts.push('水出し');
-      }
-
-      if(
-        yes(
-          r['アイスティー推奨']
-        )
-      ){
-        facts.push('アイスティー');
-      }
-
-      if(
-        yes(
-          r['テインフリー']
-        )
-      ){
-        facts.push(
-          r['テインフリー種別']||
-          'テインフリー'
-        );
-      }
-
-      const leaf=
-        imageUrl(
-          r['茶葉画像URL']
-        );
-
-      const liquor=
-        imageUrl(
-          r['水色画像URL']
-        );
-
-      const imgs=
-        [leaf,liquor]
-          .filter(Boolean);
-
-      const visual=
-        imgs.length
-          ? `
-            <div class="visuals ${imgs.length===1?'one':''}">
-              ${
-                imgs.map((u,i)=>
-                  `<img
-                    class="tea-img"
-                    loading="lazy"
-                    src="${esc(u)}"
-                    alt="${i===0?'茶葉':'水色'}"
-                  >`
-                ).join('')
-              }
-            </div>
-          `
-          : '';
-
+      const media=MFTeaCard.images(r);
+      const leaf=imageUrl(media.leaf),liquor=imageUrl(media.liquor),original=imageUrl(media.original);
+      const status=MFTeaCard.statusPresentation(r),url=MFTeaCard.officialUrl(r);
+      const missing=MFTeaCard.missingInfo(r).map(x=>x==='現在公式説明なし'?'公式説明なし':x);
+      const description=String(r['現在の公式説明']||r['黒い本説明']||'').trim();
+      const tags=[...new Set([
+        ...[...parseTeaTypes(r['茶種タグ']).tags,...parseTeaTypes(r['茶種タグ']).unknown].slice(0,1),...sp(r['産地・国']).slice(0,1),
+        ...sp(r['産地・地域／茶園']).slice(0,1),...sp(r['香味大分類']).map(MFAromaFilter.major).slice(0,2),
+        ...MFAromaFilter.tags(r['香味詳細タグ'],'detail').slice(0,2)
+      ])].slice(0,6);
+      const facts=[yes(r['ミルクティー推奨'])&&'ミルク',yes(r['燻製茶'])&&'燻製',yes(r['水出し用ブレンド'])&&'水出し',yes(r['アイスティー推奨'])&&'アイスティー',yes(r['テインフリー'])&&'テインフリー'].filter(Boolean);
+      const picture=(src,label)=>src ? `<div class="tea-image-slot"><img class="tea-img" loading="lazy" src="${esc(src)}" alt="${esc(label)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="image-unavailable" hidden>${esc(label)}画像を読み込めません</span><span class="image-caption">${esc(label)}</span></div>` : '';
       return `
         <article class="card" data-version-key="${esc(r.VersionKey)}">
-
-          ${visual}
-
           <div class="body">
-
-            <span class="ref">
-              ${esc(displayReference(r))}
-            </span>
+            <span class="ref" title="${esc('VersionKey: '+String(r.VersionKey||'')+' / Primary Reference: '+String(r['Primary Reference']||''))}">${esc(displayReference(r))}${r.VersionKey?` · ${esc(r.VersionKey)}`:''}</span>
+            <span class="name">${esc(MFTeaCard.displayName(r))}</span>
+            ${r['カタカナ表記']?`<div class="name-ja">${esc(r['カタカナ表記'])}</div>`:''}
             <div class="sales-badges" aria-label="販売・掲載状態">
-              ${MFSalesState.badges(r, R).map(label=>`<span class="sales-badge">${esc(label)}</span>`).join('')}
+              <span class="card-status status-${status.type}"><span aria-hidden="true">${status.symbol}</span> ${esc(status.label)}</span>
+              ${MFSalesState.badges(r,R).filter(label=>label!=='旧版'&&label!==status.label).map(label=>`<span class="sales-badge">${esc(label)}</span>`).join('')}
+              ${MFSalesState.isOldVersion(r,R)?'<span class="old-version">旧版</span>':''}
             </div>
 
-            <span class="name">
-              ${
-                esc(
-                  r['現在の公式名']||
-                  r['銘柄名（黒い本）']
-                )
-              }
-            </span>
-            
-            ${
-              r['カタカナ表記']
-                ? `<div class="name-ja">${esc(r['カタカナ表記'])}</div>`
-                : ''
-            }
-
-            <div class="tags">
-
-              ${
-                tags.map(t=>
-                  `<span class="tag">${esc(t)}</span>`
-                ).join('')
-              }
-
-              ${
-                details.map(t=>
-                  `<span class="tag detail">${esc(t)}</span>`
-                ).join('')
-              }
-
-            </div>
-
+            ${leaf||liquor?`<div class="visuals ${leaf&&liquor?'':'one'}">${picture(leaf,'茶葉')}${picture(liquor,'水色')}</div>`:''}
+            ${leaf&&original&&/^https?:\/\//.test(original)?`<a class="original-image" href="${esc(original)}" target="_blank" rel="noopener noreferrer">茶葉の元画像 ↗</a>`:''}
+            ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
             ${renderSalesFormatIcons(r)}
-
-            <div class="desc">
-              ${
-                esc(
-                  r['現在の公式説明']||
-                  r['黒い本説明']
-                )
-              }
-            </div>
-
-            ${
-              facts.length
-                ? `
-                  <div class="facts">
-                    ${
-                      facts.map(t=>
-                        `<span class="fact">${esc(t)}</span>`
-                      ).join('')
-                    }
-                  </div>
-                `
-                : ''
-            }
-
-            <div class="research-actions">
+            ${facts.length?`<div class="facts">${facts.map(t=>`<span class="fact">${esc(t)}</span>`).join('')}</div>`:''}
+            ${description?`<div class="desc">${esc(description)}</div>`:''}
+            ${missing.length?`<div class="missing-info" aria-label="不足情報">不足：${esc(missing.map(t=>t.replace(/なし$/,'')).join('・'))}</div>`:''}
+            <div class="card-actions">
+              ${url?`<a class="card-button official-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">公式ページ ↗</a>`:'<span class="no-official-url">公式URL未取得</span>'}
               <button type="button" class="card-button research-button" data-version-key="${esc(r.VersionKey)}" ${typeof r.VersionKey!=='string'||!r.VersionKey.trim()||R.filter(x=>x.VersionKey===r.VersionKey).length!==1?'disabled':''}>情報を補完</button>
             </div>
           </div>
-
         </article>
       `;
-
     }).join('');
   refreshResearchButtons();
 }
-
 
 function refreshResearchButtons(){
   document.querySelectorAll('.research-button').forEach(button=>{
@@ -1645,7 +1511,9 @@ function refreshResearchButtons(){
   });
 }
 
+
 function reset(){
+  $('researchNotice').textContent='';
 
   $('q').value='';
 
@@ -1668,12 +1536,13 @@ function reset(){
     $(x).checked=false
   );
 
-  $('displayScope').value='shopping';
+  setScope('shopping');
 
   aromaSel.clear();
   detailSel.clear();
 
   renderAromaChips();
+  renderDetailChips();
   renderTimeChips();
   render();
 }
@@ -1694,7 +1563,7 @@ function initData(payload){
   R=payload.rows;
   salesMigrationComplete=MFSalesState.migrationComplete(payload);
 
-  $('displayScope').value='shopping';
+  setScope('shopping');
 
   fillTeaTypes();
 
@@ -1709,6 +1578,7 @@ function initData(payload){
   );
 
   renderAromaChips();
+  renderDetailChips();
   renderTimeChips();
   render();
 
@@ -1840,6 +1710,7 @@ function loadJsonp(){
   )
 
 );
+
 
 
 $('list').addEventListener('click',event=>{

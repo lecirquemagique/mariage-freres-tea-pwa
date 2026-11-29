@@ -1,9 +1,12 @@
-const CACHE = 'mf-tea-pwa-v1-6-official-listing';
+const CACHE = 'mf-tea-pwa-v1-7-ui-cleanup';
 const CORE = [
   './',
   './index.html',
   './app-config.js',
   './sales-state.js',
+  './tea-search.js',
+  './tea-card.js',
+  './aroma-filter.js',
   './research-request.js',
   './manifest.webmanifest',
   './icons/icon-192.png',

@@ -2,9 +2,11 @@
 // Local HTTP only, real service worker/cache, no production requests or writes.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),rows=require('./fixtures/official-listing.json').rows.map(row=>({...row,'現在の公式名':row.VersionKey}));
+const cacheName=fs.readFileSync(path.join(root,'service-worker.js'),'utf8').match(/const CACHE = '([^']+)'/)[1],oldCache='mf-tea-pwa-v1-6-official-listing';
 const posts=[];let base;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,base);
+ if(url.pathname==='/cache-fixture'){res.setHeader('Content-Type','text/html');return res.end('<p>Cache upgrade fixture</p>');}
  if(url.pathname==='/app-config.js'){res.setHeader('Content-Type','application/javascript');return res.end('window.MF_APP_CONFIG='+JSON.stringify({GAS_API_URL:'https://official-listing.fixture.invalid/api'})+';');}
  if(url.pathname==='/api'){
   if(req.method==='GET'){res.setHeader('Content-Type','application/javascript');return res.end(url.searchParams.get('callback')+'('+JSON.stringify({ok:true,rows,updatedAt:'2026-11-23'})+');');}
@@ -28,6 +30,7 @@ const server=http.createServer(async(req,res)=>{
    if(url.origin==='https://official-listing.fixture.invalid')return route.fulfill({contentType:'application/javascript',body:url.searchParams.get('callback')+'('+JSON.stringify({ok:true,rows,updatedAt:'2026-11-23'})+');'});
    return route.request().url().startsWith(base+'/')?route.continue():route.abort();
   });
+  await page.goto(base+'/cache-fixture');await page.evaluate(async old=>{const c=await caches.open(old);await c.put('/sales-state.js',new Response('stale fixture'));},oldCache);
   await page.goto(base+'/');await page.waitForFunction(()=>document.querySelectorAll('.card').length===4);
   const scope=async value=>page.evaluate(value=>{if(typeof setScope==='function')setScope(value);else document.getElementById('displayScope').value=value;render();},value);
   await scope('all');assert.equal(await page.locator('.card').count(),7);
@@ -47,9 +50,9 @@ const server=http.createServer(async(req,res)=>{
   }
   assert.equal(posts.length,3);assert(posts.every(p=>p.action==='requestResearch'&&p.operationId));
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));});
-  const keys=await page.evaluate(()=>caches.keys());assert(keys.includes('mf-tea-pwa-v1-6-official-listing'));
-  const cached=await page.evaluate(async()=>{const c=await caches.open('mf-tea-pwa-v1-6-official-listing');return (await c.keys()).map(r=>new URL(r.url).pathname);});
-  for(const name of ['/index.html','/sales-state.js','/research-request.js'])assert(cached.includes(name));
+  const keys=await page.evaluate(()=>caches.keys());assert(keys.includes(cacheName));assert(!keys.includes(oldCache));
+  const cached=await page.evaluate(async name=>{const c=await caches.open(name);return (await c.keys()).map(r=>new URL(r.url).pathname);},cacheName);
+  for(const name of ['/index.html','/sales-state.js','/research-request.js','/tea-search.js','/tea-card.js','/aroma-filter.js'])assert(cached.includes(name));
   await context.setOffline(true);const offline=await page.evaluate(async()=>{const r=await fetch('/sales-state.js');return {status:r.status,text:await r.text()};});
   assert.equal(offline.status,200);assert(offline.text.includes('公式掲載終了'));await context.setOffline(false);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);

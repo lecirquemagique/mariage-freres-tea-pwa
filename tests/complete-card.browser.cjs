@@ -1,9 +1,9 @@
 'use strict';
-// Every request is intercepted. Replies and queue state are local mocks; no GAS/Sheets implementation dependency.
-const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+// Every request is intercepted. GAS executes only against an in-memory fixture.
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{chromium}=require('playwright'),setup=require(process.env.MF_RESEARCH_BROWSER_HARNESS||'./research-harness.cjs');
 const root=path.join(__dirname,'..');
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});try{
- const x={master:[['VersionKey','Primary Reference','Tリファレンス番号','現在の公式名','銘柄名（黒い本）'],...['T146-B01','T146-C01','T1620-B01','T1620-C01'].map(k=>[k,k.split('-')[0],k.split('-')[0],k,''])],queue:[['versionKey']],writes:[],request(p){if(p.dryRun)return{ok:true,status:'dry_run',versionKey:p.versionKey};if(this.queue.slice(1).some(r=>r.versionKey===p.versionKey))return{ok:true,status:'already_queued',versionKey:p.versionKey};this.queue.push({versionKey:p.versionKey});this.writes.push(p);return{ok:true,status:'queued',versionKey:p.versionKey};}},masterBefore=JSON.stringify(x.master),rows=x.master.slice(1).map(r=>Object.fromEntries(x.master[0].map((h,i)=>[h,r[i]])));
+ const x=setup(),masterBefore=JSON.stringify(x.master),rows=x.master.slice(1).map(r=>Object.fromEntries(x.master[0].map((h,i)=>[h,r[i]])));
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await context.newPage();let posts=0,mode='normal';const errors=[],payloads=[];page.on('pageerror',e=>errors.push(e.message));
  await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());
   if(u.pathname==='/api'&&req.method()==='GET')return route.fulfill({contentType:'application/javascript',body:u.searchParams.get('callback')+'('+JSON.stringify({ok:true,rows,updatedAt:'2026-10-18'})+');'});
@@ -11,12 +11,16 @@ const root=path.join(__dirname,'..');
    posts++;assert.equal(req.headers()['content-type'],'text/plain;charset=utf-8');const payload=JSON.parse(req.postData());payloads.push(payload);
    assert.equal(payload.action,'requestResearch');assert.equal(payload.requestType,'complete_card');assert(Number.isFinite(Date.parse(payload.requestedAt)));assert(!Object.hasOwn(payload,'missing_fields'));assert(!Object.hasOwn(payload,'source'));
    if(mode==='network')return route.abort();await new Promise(resolve=>setTimeout(resolve,180));
-   const response=mode==='normal'?x.request(payload):{ok:false,status:mode,reason:mode==='reference_mismatch'?'reference_mismatch':'<img src=x onerror="window.__xss=1">'};
+   // Public-repository fixture predates v98's transport-only operationId.
+   // The exact published v98 harness receives the unchanged payload in the separate compatibility run.
+   const {operationId:legacyOperationId,...legacyPayload}=payload;
+   const fixturePayload=process.env.MF_RESEARCH_BROWSER_HARNESS?payload:legacyPayload;
+   const response=mode==='normal'?x.request(fixturePayload):{ok:false,status:mode,reason:mode==='reference_mismatch'?'reference_mismatch':'<img src=x onerror="window.__xss=1">'};
    return route.fulfill({contentType:'application/json',body:JSON.stringify(response)});
   }
-  if(u.pathname==='/app-config.js')return route.fulfill({contentType:'application/javascript',body:'window.MF_APP_CONFIG={GAS_API_URL:"https://mf.test/api"};'});
+  if(u.pathname==='/app-config.js')return route.fulfill({contentType:'application/javascript',body:'window.MF_APP_CONFIG={GAS_API_URL:"https://mf.test/api",RESEARCH_API_ENABLED:true,RESEARCH_DRY_RUN:false};'});
   const file=u.pathname==='/'?'index.html':u.pathname.slice(1);
-  if(['index.html','sales-state.js','research-request.js'].includes(file))return route.fulfill({path:path.join(root,file)});
+  if(['index.html','sales-state.js','tea-search.js','tea-card.js','aroma-filter.js','research-request.js'].includes(file))return route.fulfill({path:path.join(root,file)});
   return route.fulfill({status:404,body:''});
  });
  await page.goto('https://mf.test');await page.waitForFunction(()=>document.querySelectorAll('.card').length===4);

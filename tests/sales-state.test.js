@@ -38,8 +38,14 @@ function pwaContext() {
     return nodes[id] ||= { value: id === 'displayScope' ? 'shopping' : '', checked: false,
       addEventListener() {}, innerHTML: '', textContent: '', querySelectorAll: () => [] };
   }};
-  document.querySelectorAll = () => []; // Research-button DOM query in render().
-  const ctx = { document, window: { MF_APP_CONFIG: {} }, MFSalesState: sales };
+  document.querySelector = selector => {
+    const scopeNode=document.getElementById('displayScope');
+    if(selector.endsWith(':checked')) return scopeNode;
+    return { set checked(value) { if(value) scopeNode.value=selector.match(/value="([^"]+)"/)[1]; } };
+  };
+  document.querySelectorAll = () => [];
+  const ctx = { document, window: { MF_APP_CONFIG: {} }, MFSalesState: sales,
+    MFTeaSearch: require('../tea-search'), MFTeaCard: require('../tea-card'), MFAromaFilter: require('../aroma-filter') };
   vm.createContext(ctx);
   // Exercise actual app functions; omit only network/SW bootstrap.
   vm.runInContext(source.split('\napplyBrand();')[0], ctx);
@@ -82,7 +88,7 @@ test('実PWAカードはVersion分離後の両銘柄を表示しresetで買い�
   assert.match(nodes.list.innerHTML, /旧版/);
   assert.doesNotMatch(html, /id="end"|\$\('end'\)|終売を除く/);
   // Chip render functions need browser DOM; stub only these presentation helpers.
-  vm.runInContext('renderAromaChips=()=>{};renderTimeChips=()=>{};reset();', ctx);
+  vm.runInContext('renderAromaChips=()=>{};renderDetailChips=()=>{};renderTimeChips=()=>{};reset();', ctx);
   assert.equal(nodes.displayScope.value, 'shopping');
   assert.doesNotMatch(nodes.list.innerHTML, /JASMIN GUANG XI/);
   assert.match(nodes.list.innerHTML, /BLANC JASMIN/);

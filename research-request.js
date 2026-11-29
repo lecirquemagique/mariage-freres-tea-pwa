@@ -37,16 +37,18 @@
   }
   function feedback(result) {
     if(result.status==='dry_run')return {kind:'dry_run',message:'受付内容を検証しました。キューには書き込んでいません。'};
-    if(imageDeferred(result.image)){
-      const base=feedback({...result,image:null});
-      return {...base,message:base.message+'。'+deferredMessages[result.image.reason]};
-    }
-    if(result.image && result.image.status==='failed') return {kind:'error',message:'情報調査の受付は確認済みです。画像取得は失敗しました。再依頼できます。'};
-    if(result.image && result.image.status!=='not_needed' && result.status!=='recently_completed') return {kind:'done',message:result.image.status==='completed'?'画像取得は完了済みです。':'情報調査の受付を確認しました。画像取得依頼も受け付けました。'};
-    if(result.status==='recently_completed')return {kind:'recent',label:result.reason==='completion_history_unverifiable'?'完了履歴の確認が必要':'最近調査済み',
-      message:result.image && result.image.status!=='not_needed'?'画像取得依頼を受け付けました。情報調査は再調査待ちです。':result.reason==='completion_history_unverifiable'?'過去の調査完了日時を確認できないため、再調査を受け付けられません。':'この銘柄は最近調査済みです',nextEligibleAt:result.nextEligibleAt||null};
-    return {kind:result.status==='dry_run'?'dry_run':'done',message:{queued:'調査依頼を登録しました',already_queued:'この銘柄はすでに調査待ちです',
-      requeued_after_expiry:'再調査依頼を登録しました',dry_run:'受付内容を検証しました。キューには書き込んでいません。'}[result.status]||errorMessage('error')};
+    // Preserve the research result even when the independent image result is present.
+    const base=result.status==='recently_completed'
+      ? {kind:'recent',label:result.reason==='completion_history_unverifiable'?'完了履歴の確認が必要':'最近調査済み',
+        message:result.reason==='completion_history_unverifiable'?'過去の調査完了日時を確認できないため、再調査を受け付けられません。':'この銘柄は最近調査済みです',nextEligibleAt:result.nextEligibleAt||null}
+      : {kind:'done',message:{queued:'調査依頼を登録しました',already_queued:'この銘柄はすでに調査待ちです',requeued_after_expiry:'再調査依頼を登録しました'}[result.status]||errorMessage('error')};
+    const image=result.image;
+    if(!image)return base;
+    const append=message=>({...base,message:base.message.replace(/。$/,'')+'。'+message});
+    if(imageDeferred(image))return append(deferredMessages[image.reason]);
+    if(image.status==='not_needed')return append('画像取得は不要です。');
+    if(image.status==='failed')return {...append('画像取得は失敗しました。再依頼できます。'),kind:'error'};
+    return append(image.status==='completed'?'画像取得は完了済みです。':'画像取得依頼も受け付けました。');
   }
   async function send(row,config,fetcher=fetch) {
     const body={...payload(row),operationId:operation(row)};
