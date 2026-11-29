@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v98-20261129.1",
-  "recorded_at": "2026-11-29T04:23:57.727Z",
+  "spec_version": "mf-prod-v98-20261129.2",
+  "recorded_at": "2026-11-29T12:49:04.733Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
-    "github_commit": "8ffaf68069840c176d40b423277a86ff9250e062",
+    "github_commit": "a0f61d47bda7775a733633c18f63551c64e8e281",
     "gas_version": 98,
     "state": "verified",
-    "verification": "2026-11-29 publication preflight: GAS v98 nine published source hashes matched; API healthy; main 8ffaf680; Master headers and CJ rules read back"
+    "verification": "2026-11-29T12:48:07.166Z Pages build built for a0f61d47bda7775a733633c18f63551c64e8e281; eight public runtime/unchanged assets SHA-256 matched Git; read-only GAS teaData healthy; GAS v98 unchanged, not redeployed"
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -104,23 +104,23 @@
   "sources": [
     {
       "path": "backend/official-listing-classification.md",
-      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
     },
     {
       "path": "backend/official-listing.gs",
-      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
     },
     {
       "path": "backend/tea-type-phase1.md",
-      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
     },
     {
       "path": "backend/mf-image-collector.gs",
-      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
     },
     {
       "path": "research-request.js",
-      "ref": "8ffaf68069840c176d40b423277a86ff9250e062"
+      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
     },
     {
       "path": "GAS v98 published source manifest",
@@ -128,7 +128,6 @@
     }
   ],
   "excluded_development": [
-    "uncommitted UI/card/search changes",
     "REF difference collector",
     "local audit canonical guard and CLI fix",
     "sales review / migration additions in original working tree"
@@ -138,7 +137,7 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（本チャットの共有仕様公開指示）",
-    "approval_recorded_at": "2026-11-29T04:23:57.727Z"
+    "approved_by": "ユーザー（本チャットのPWA UI本番公開指示）",
+    "approval_recorded_at": "2026-11-29T12:45:47.787Z"
   }
 }

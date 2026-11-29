@@ -1,18 +1,18 @@
 # MARIAGE FRÈRES 共通本番仕様
 
-本書は2026-11-29に確認した稼働仕様の承認済み集約版。共有文書を公開するもので、GAS・PWAの実装や既存分類規則は変更しない。Sheets配備状態は同ブックの「連携仕様」タブで確認する。ChatGPT予定実行からの参照は未検証。
+本書は2026-11-29に確認した稼働仕様の承認済み集約版。検索・香味・カード・受付結果表示のPWA UI公開版を記録する。GAS v98と既存業務規則は変更しない。Sheets配備状態は同ブックの「連携仕様」タブで確認する。ChatGPT予定実行からの参照は未検証。
 
 ## 本番版と共有仕様版を分ける
 
 |項目|確認値／状態|
 |---|---|
-|集約仕様版|mf-prod-v98-20261129.1|
-|稼働コードcommit|8ffaf68069840c176d40b423277a86ff9250e062|
+|集約仕様版|mf-prod-v98-20261129.2|
+|稼働コードcommit|a0f61d47bda7775a733633c18f63551c64e8e281|
 |稼働GAS|v98、既存deployment URLを維持|
-|確認日時|2026-11-29T04:23:57.727Z|
+|確認日時|2026-11-29T12:49:04.733Z|
 |共有仕様自体の承認|approved（ユーザーの公開指示）|
 |共有仕様自体の公開|published（本固定commitの文書）|
-|Sheets連携仕様|公開後に別途配備。最新状態はlive registry参照|
+|Sheets連携仕様|本固定commit公開・read-back後に更新。最新状態はlive registry参照|
 |ChatGPT予定実行での読取|未検証|
 
 `runtime_commit`はアプリ本番コード、`spec_commit`は本書と契約JSONを公開したcommitであり、同一とは限らない。後者は本書を実際に取得した固定commitで確認し、Sheets側に保持する。ローカルの整理commitや未commitのUI変更を本番として記載しない。GitHub mainの既存文書には公開準備当時の状態記述も残るため、文書の表題だけで配備状態を決めない。
@@ -78,4 +78,4 @@ hybrid prefixはTFG/TJC/TA/TB/TC/TE/TF/TP/TJ。公式資料による親子根拠
 
 ## 出典
 
-公開commit固定の [掲載分類仕様](https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/8ffaf68069840c176d40b423277a86ff9250e062/backend/official-listing-classification.md)、[茶種仕様](https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/8ffaf68069840c176d40b423277a86ff9250e062/backend/tea-type-phase1.md)、同commitのmf-image-collector.gs／official-listing.gs／research-request.js、2026-11-29のMasterヘッダー実読、GAS v98の9source read-back。履歴文書の古い配備予定を現在状態の証明には使わない。
+公開commit固定の [掲載分類仕様](https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/a0f61d47bda7775a733633c18f63551c64e8e281/backend/official-listing-classification.md)、[茶種仕様](https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/a0f61d47bda7775a733633c18f63551c64e8e281/backend/tea-type-phase1.md)、同commitのmf-image-collector.gs／official-listing.gs／research-request.js、2026-11-29のMasterヘッダー実読、GAS v98の9source read-back。履歴文書の古い配備予定を現在状態の証明には使わない。

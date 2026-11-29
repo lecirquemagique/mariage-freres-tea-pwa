@@ -9,7 +9,7 @@ A1:C23。A1=key、B1=value、C1=description。A2:A23は契約キー22個、B列�
 |key|値／条件|
 |---|---|
 |registry_schema_version|1。registry形式の互換版|
-|spec_version|mf-prod-v98-20261129.1（承認済み公開版）|
+|spec_version|mf-prod-v98-20261129.2（承認済み公開版）|
 |runtime_commit|アプリ稼働commitの完全40桁SHA|
 |gas_version|稼働版98をtext保存|
 |spec_commit|共有仕様を含む実在する完全SHA。再利用用templateでは空欄|
