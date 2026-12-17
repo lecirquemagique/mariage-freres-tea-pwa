@@ -670,7 +670,7 @@
     .card .visuals.one .tea-img{height:145px;object-fit:contain}
     .image-caption{position:absolute;bottom:5px;left:6px;padding:2px 5px;border-radius:3px;background:#111b;color:#f0e2c7;font-size:10px}
     .original-image{display:block;margin:-5px 0 10px;text-align:right;font-size:10px;color:#bfb095}
-    .card .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.75;max-height:5.25em;margin:12px 0 0}
+    .card .desc{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:12px 0 0}
     .card .missing-info{margin-top:15px;padding-top:10px;border-top:1px solid #463822;color:#dfd0b4;font-size:12px;line-height:1.7}
     .card .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
     .card .fact{font-size:11px;line-height:1.4;padding:4px 8px;border-radius:12px;background:#282217;border-color:#5f5036;color:#e6d3ad}
@@ -1172,9 +1172,7 @@ function renderAromaChips(){
   box.innerHTML='';
 
   uniq(
-    R.flatMap(r=>
-      MFAromaFilter.tags(r['香味大分類'], 'major')
-    )
+    (facets['香味大分類'] || R.map(r=>r['香味大分類'])).flatMap(v=>MFAromaFilter.tags(v,'major'))
   ).forEach(x=>
 
     box.appendChild(
@@ -1431,11 +1429,81 @@ function activeText(){
 }
 
 
+const catalogTTL=5*60*1000;
+const startKey='mf-start-v1:'+C.GAS_API_URL;
+let startAt=0, refreshing=false;
+let catalogAt=0, loading=null, timerId, ready=false, facets={};
+
+function isHome(){
+  return getScope()==='shopping' && !$('q').value.trim() && !$('tea').value &&
+    !$('origin').value && !timeSel && !aromaSel.size && !detailSel.size &&
+    !['milk','smoke','cold','iced','theine'].some(id=>$(id).checked);
+}
+
+function homeRows(rows){
+  return rows.filter(r=>r['Primary Reference']==='T918' && /^T918-B\d+$/.test(r.VersionKey) &&
+    MFSalesState.matchesScope(r,'shopping',salesMigrationComplete))
+    .sort((a,b)=>Number(b.VersionKey.slice(6))-Number(a.VersionKey.slice(6))).slice(0,1);
+}
+
+function validStart(data){
+  return data?.ok===true && Array.isArray(data.rows) && data.rows.length===1 &&
+    data.rows[0]?.['Primary Reference']==='T918' && Array.isArray(data.facets?.['産地・国']) &&
+    Array.isArray(data.facets?.['香味大分類']);
+}
+
+async function startTea(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(startKey));
+    const age=Date.now()-saved.at;
+    if(age>=0 && age<catalogTTL && validStart(saved.data)){startAt=saved.at;return saved.data;}
+  }catch{}
+  const data=await loadJsonp('teaStart');
+  if(!validStart(data)) throw Error('マルコ ポーロの初期データを取得できません。');
+  startAt=Date.now();
+  try{localStorage.setItem(startKey,JSON.stringify({at:Date.now(),data}));}catch{}
+  return data;
+}
+
+function requestCatalog(){
+  $('meta').textContent='検索用データを取得中…';
+  if(loading) return;
+  timerId=setTimeout(()=>{
+    if(isHome()) return;
+    loading=loadJsonp('teaData').then(data=>{
+      if(!data?.ok || !Array.isArray(data.rows) || !data.rows.length) throw Error('検索データを取得できません。');
+      catalogAt=Date.now();
+      try{localStorage.removeItem(startKey);}catch{}
+      initData(data);
+    }).catch(err=>{
+      if(!isHome()){
+        $('meta').textContent=err.message;
+        $('list').innerHTML='<div class="empty">条件を変更して再試行してください。</div>';
+      }
+    }).finally(()=>{loading=null;});
+  },220);
+}
+
+
 function render(){
+  clearTimeout(timerId);
+  if(!ready) return;
+  const home=isHome();
+  if(home && !loading && !refreshing && Date.now()-Math.max(startAt,catalogAt)>=catalogTTL){
+    refreshing=true;
+    startTea().then(data=>{
+      if(!loading && isHome()){
+        catalogAt=0;
+        initData(data);
+      }
+    }).catch(()=>{ $('status').textContent='再取得に失敗しました。前回のデータを表示しています。'; })
+      .finally(()=>{refreshing=false;});
+  }
+  if(!home && (!catalogAt || Date.now()-catalogAt>=catalogTTL)) return requestCatalog();
   $('salesMigrationNotice').hidden = salesMigrationComplete || getScope() !== 'shopping';
 
   const a=
-    R.filter(matches);
+    home ? homeRows(R) : R.filter(matches);
 
   $('meta').textContent=
     a.length+
@@ -1563,19 +1631,20 @@ function initData(payload){
   R=payload.rows;
   salesMigrationComplete=MFSalesState.migrationComplete(payload);
 
-  setScope('shopping');
-
-  fillTeaTypes();
+  facets=payload.facets || {};
+  if(!ready) fillTeaTypes();
+  ready=true;
+  const origin=$('origin').value;
+  $('origin').options.length=1;
 
   fill(
     'origin',
     [
-      ...R.flatMap(x=>
-        sp(x['産地・国'])
-      ),
+      ...(facets['産地・国'] || R.map(r=>r['産地・国'])).flatMap(v=>sp(v)),
       ...MAJOR_REGIONS
     ]
   );
+  $('origin').value=origin;
 
   renderAromaChips();
   renderDetailChips();
@@ -1593,7 +1662,7 @@ function initData(payload){
 }
 
 
-function loadJsonp(){
+function loadJsonp(action){
 
   return new Promise(
     (resolve,reject)=>{
@@ -1676,7 +1745,7 @@ function loadJsonp(){
             ? '&'
             : '?'
         )+
-        'action=teaData&callback='+
+        'action='+action+'&callback='+
         encodeURIComponent(cb)+
         '&_='+
         Date.now();
@@ -1756,9 +1825,11 @@ $('reset').addEventListener(
 
 
 applyBrand();
+window.addEventListener('pageshow',event=>{if(event.persisted) render();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && isHome()) render();});
 
-
-loadJsonp()
+reset();
+startTea()
   .then(initData)
   .catch(err=>{
 

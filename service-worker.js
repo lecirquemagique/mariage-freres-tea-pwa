@@ -1,4 +1,4 @@
-const CACHE = 'mf-tea-pwa-v1-7-ui-cleanup';
+const CACHE = 'mf-tea-pwa-v1-8-tea-start';
 const CORE = [
   './',
   './index.html',
@@ -26,7 +26,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).then(response => {
       const copy = response.clone();

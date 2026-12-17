@@ -24,7 +24,8 @@
   }
   function isOldVersion(row, rows) {
     const primary = text(row['Primary Reference']);
-    return !!primary && listing(row) === '公式掲載終了' && rows.some(other =>
+    const retired = confirmed(row) && text(row['販売状態根拠／出典']).includes('管理上の終売（後継版 ');
+    return !!primary && (retired || listing(row) === '公式掲載終了') && rows.some(other =>
       other !== row && text(other['Primary Reference']) === primary &&
       text(other.VersionKey) !== text(row.VersionKey) && listing(other) === '掲載中');
   }
