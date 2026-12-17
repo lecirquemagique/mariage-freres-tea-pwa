@@ -1,8 +1,8 @@
-# カード調査受付：現行v98契約とローカル表示整理（2026-11-29）
+# カード調査受付
 
-本番契約は共有仕様 mf-prod-v98-20261129.1／GAS v98。今回変更するのはresearch-request.jsの結果表示だけで、送信形式・operationId・receipt検証・重複／1周年ポリシー・GAS routingを変えない。ローカルcommitのみで本番未反映。
+現行の通常公開GAS v103。版とdigestは docs/shared-spec と連携仕様で照合する。
 
-送信先は既存GAS_API_URL、action=requestResearch、requestType=complete_card。既存のexact VersionKeyとPrimary/Tを送り、missing_fieldsやsourceをクライアントで捏造しない。RESEARCH_API_ENABLEDはfalse時だけ停止、RESEARCH_DRY_RUNはtrue時だけpreview。app-config.jsの未commit差分は今回含めない。
+送信先は既存GAS_API_URL、action=requestResearch、requestType=complete_card。既存のexact VersionKeyとPrimary/Tを送り、missing_fieldsやsourceをクライアントで捏造しない。RESEARCH_API_ENABLEDはfalse時だけ停止、RESEARCH_DRY_RUNはtrue時だけpreview。
 
 情報調査と画像の結果を独立して表示する。queued／already_queued／requeued_after_expiry／recently_completedの情報を保持し、画像のpending／completed／not_needed／deferred／failedを追記する。not_neededは「画像取得は不要」、deferredは既知の理由で「保留」。画像失敗でも情報調査の受付済み結果を消さない。ネット失敗と受付拒否は再試行可能なerrorとして表示し、サーバーの未知文字列やHTMLは出さない。
 

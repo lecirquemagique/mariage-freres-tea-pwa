@@ -15,17 +15,17 @@
     ],
     [
       "spec_version",
-      "mf-prod-v98-20261129.2",
+      "mf-prod-v103-20261218.1",
       "SHEETS.md参照"
     ],
     [
       "runtime_commit",
-      "a0f61d47bda7775a733633c18f63551c64e8e281",
+      "9e2b95b09e9e663637719534ec5139bcc8a6e0cd",
       "業務コードの稼働基準。仕様書公開commitとは別"
     ],
     [
       "gas_version",
-      "98",
+      "103",
       "SHEETS.md参照"
     ],
     [
@@ -45,12 +45,12 @@
     ],
     [
       "spec_digest",
-      "2b0159914804c4a4575c488a0e36b4c13502345bb6756d71040a50b5413ec873",
+      "94123c8461c9712b5bef865673cf157d9901da14088c172b2d38f4025a5482ff",
       "canonical bundleのSHA-256。承認状態変更後は再計算"
     ],
     [
       "updated_at_utc",
-      "2026-11-29T04:23:57.727Z",
+      "2026-12-17T17:35:36.513Z",
       "SHEETS.md参照"
     ],
     [

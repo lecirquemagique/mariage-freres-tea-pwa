@@ -1,13 +1,8 @@
 # 検証・導入手順
 
-## 設計時点の読取確認と公開時検証
+## 現行の照合基準
 
-- GitHub接続: remote mainは8ffaf68069840c176d40b423277a86ff9250e062。commit固定の既存掲載分類仕様を通常のreadツールで取得成功。匿名HTTPやChatGPT予定実行でのread成功を意味しない。
-- Sheets接続: metadataと「銘柄マスター」A1:CM1、「銘柄指定調査キュー」A1:S1、「データ辞書」A1:B4を取得成功。既存共有先への現在のCodex接続でのread権限を確認。
-- 設計時は新tab／新仕様が未配備。今回の公開ではGitHub固定URLのread-back後に新tabを配備しread-backする。結果はlive registryのlast_verified_at_utcへ記録。
-- GAS v98: 2026-11-29のPhase 1 read-only確認で公開API HTTP200/ok、793件、保護対象未確認、履歴9sourceの公開時保存SHA-256一致。source取得／判定に元作業ツリーの未commit本体を使わない。
-- 既存データ辞書は10月18日版であり、v98集約仕様の代替にならない。
-- ChatGPTの毎朝実行でのSheets／GitHub／digest計算は未検証。ローカルテストではこの実証を代替しない。
+通常公開GAS v103。PWAのruntime_commitは 9e2b95b09e9e663637719534ec5139bcc8a6e0cd。spec_commitは既存「連携仕様」の固定SHAを読む。週次照合ではmain先端が仕様のみの更新でも、runtime_commitの画面資材と公開Pagesを比較し、通常公開GASの版とbundleを独立照合する。過去の提案ファイルや固定テスト値を現行版に使わない。予定実行の接続権限は未検証。
 
 ## ローカル検証
 
@@ -32,7 +27,7 @@ spec_commitはregistry側にだけ持ち、bundleへ自分自身のcommitを埋�
 2. remote main／GAS／Master headerをfresh read。本番仕様が変わっていればローカル案を更新して再試験。
 3. 新しい共有仕様のファイルだけを限定commit。公開main起点へ必要差分だけを適用し、27ファイルやUI／画像／Collectorを混ぜない。mainへの文書pushもPages buildを起こし得るため、別途公開承認を得る。
 4. bundleのartifact_statusを実際の承認・公開状態へ更新し、digestを再計算して仕様commitを公開。commit固定README／JSON2本を実readし再計算。未公開JSONへpublishedを記したローカル準備中は、まだregistryを有効にしない。
-5. Sheetsへの追加承認後、metadata再読、同名不存在を確認して新tabだけ作成。sheetIdを記録し、A1:C23だけへtextを書き、保護・閲覧権限を確認。既存Master／history／queue／validationは変更しない。
+5. 既存の連携仕様の旧値を照合し、承認済みの22キーの値だけを一括更新する。
 6. templateの空欄を実際のspec SHA／固定URL／承認日時／read-back日時で埋め、実読bundle digestと照合してverifiedにする。partialな最終状態を出さない。A1:C23を再読してparseRows／evaluateで検証。
 7. ユーザーがChatGPT側へTASK-SETUPの固定参照手順を反映。Google SheetsとGitHubの対象接続・権限、digest計算手段、read-onlyな稼働release確認資料を確認。taskにMaster編集権限を追加しない。
 8. 別承認された実行で仕様版／一意digestを報告できることを確認し、その後実際の07:00出力でも確認。取得不能／権限不足／digest計算不能は未検証として記録。タスク実行のためにMasterを試験更新しない。
@@ -43,4 +38,4 @@ task実行アクセスが未確認でも本番データ更新を始めない。�
 
 変更前registryのtext／meta／digestと仕様固定SHAを保存。失敗時は同じ新tab内を旧verified版へ限定復帰しread-backする。初回で旧版がなければpending/draftとして更新判断を止め、ニュースは継続。既存Masterやqueueを巻き戻さない。新tab削除は別承認でありrollbackの必須操作にしない。
 
-仕様文書の問題は旧commit固定版へregistry参照を戻す。業務コードは今回変更しないためGAS/PWAのrollbackは不要。旧仕様に合わない業務releaseを既に配備していた場合は、文書だけを戻して整合したことにせず別途release rollback判断が必要。
+仕様文書の問題は旧commit固定版へregistry参照を戻す。旧仕様に合わない業務releaseを既に配備していた場合は、文書だけを戻して整合したことにせず別途release rollback判断が必要。

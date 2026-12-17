@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v98-20261129.2",
-  "recorded_at": "2026-11-29T12:49:04.733Z",
+  "spec_version": "mf-prod-v103-20261218.1",
+  "recorded_at": "2026-12-17T17:35:36.513Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
-    "github_commit": "a0f61d47bda7775a733633c18f63551c64e8e281",
-    "gas_version": 98,
+    "github_commit": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd",
+    "gas_version": 103,
     "state": "verified",
-    "verification": "2026-11-29T12:48:07.166Z Pages build built for a0f61d47bda7775a733633c18f63551c64e8e281; eight public runtime/unchanged assets SHA-256 matched Git; read-only GAS teaData healthy; GAS v98 unchanged, not redeployed"
+    "verification": "2026-12-18 JST. Pages runtime files, all nine published GAS sources, teaStart JSON and JSONP, teaData and registry headers verified."
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -103,28 +103,37 @@
   },
   "sources": [
     {
-      "path": "backend/official-listing-classification.md",
-      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      "path": "index.html",
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
     },
     {
-      "path": "backend/official-listing.gs",
-      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      "path": "sales-state.js",
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
     },
     {
-      "path": "backend/tea-type-phase1.md",
-      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
-    },
-    {
-      "path": "backend/mf-image-collector.gs",
-      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      "path": "service-worker.js",
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
     },
     {
       "path": "research-request.js",
-      "ref": "a0f61d47bda7775a733633c18f63551c64e8e281"
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
     },
     {
-      "path": "GAS v98 published source manifest",
-      "verification": "9 source hashes matched; on-demand image source is present in GAS even though public-main image worker history is separate"
+      "path": "tea-search.js",
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+    },
+    {
+      "path": "aroma-filter.js",
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+    },
+    {
+      "path": "tea-card.js",
+      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+    },
+    {
+      "path": "GAS v103 published sources",
+      "verification": "All nine files matched the candidate. GitHub backend files are historical references only.",
+      "main_sha256": "a293f98d176fb80237dd328f8ad34351e5eceea7718fb8dc3d052faed1df2525"
     }
   ],
   "excluded_development": [
@@ -137,7 +146,88 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（本チャットのPWA UI本番公開指示）",
-    "approval_recorded_at": "2026-11-29T12:45:47.787Z"
+    "approved_by": "ユーザー（PWA公開と連携仕様更新の指示）",
+    "approval_recorded_at": "2026-12-17T17:35:36.513Z"
+  },
+  "public_api": {
+    "method": "GET",
+    "callback": "Optional JavaScript identifier for JSONP. Otherwise JSON.",
+    "errors": {
+      "ok": false,
+      "error": "message"
+    },
+    "teaData": {
+      "input": "action=teaData or omitted",
+      "output": "ok, rows (all populated Master rows), updatedAt (ISO UTC)"
+    },
+    "teaStart": {
+      "input": "action=teaStart",
+      "output": "ok, rows (one current T918), updatedAt (ISO UTC), facets",
+      "selection": "Highest numeric T918-B suffix excluding 終売確定, 終売, 販売終了, 公式掲載終了, 公式掲載なし and 未掲載. Reject missing or duplicate winning key.",
+      "facets": [
+        "産地・国",
+        "香味大分類"
+      ],
+      "facet_values": "distinct nonempty field values; split into tags on client",
+      "writes": false
+    }
+  },
+  "pwa": {
+    "initial_and_reset": "current T918 only, empty query",
+    "descriptions": "full text with line breaks",
+    "catalog_load": "first explicit search, filter or non-default scope",
+    "debounce_ms": 220,
+    "cache_seconds": 300,
+    "start_storage": "localStorage",
+    "catalog_storage": "memory",
+    "service_worker": "mf-tea-pwa-v1-9-tea-start",
+    "runtime_assets_sha256_lf": {
+      "index.html": "216c214a1acddb73e684f0c98b152d6c95a43371a7a41675a68f0857dfcbfe63",
+      "sales-state.js": "53bb0270abda9732939c0740de8be3d3cc0486f9c559407206c0176e5f5d97a9",
+      "service-worker.js": "a1a160d6301705ec3630a9a93bc78e064312ae2d29dad182d59453f946150aa4",
+      "research-request.js": "574a5c39348e8c7c1a992cf18b109dc1f24a27302aa9cc08e4a2b6545c0e7a98",
+      "tea-search.js": "f7a9e3944d35d7a5343108c462e0acdda2aa081dcbdc2c5e341eb4bc398627b2",
+      "aroma-filter.js": "311457bc46fca220803ab1a56d01377a3eec5057292621cf203477b102047dc6",
+      "tea-card.js": "2e149d41697b98d9083a3cf84073d1689eb9e877a9e7a2402ed02943c74973b0"
+    }
+  },
+  "review": {
+    "human_choice_required": true,
+    "decisions": [
+      "販売SKUとして追加",
+      "既存銘柄の新バージョンとして追加",
+      "新規銘柄として追加",
+      "保留",
+      "却下"
+    ],
+    "legacy_resolution_cannot_override_uncertainty": true,
+    "validate": [
+      "detection ID",
+      "exact REF",
+      "VersionKey",
+      "SKU ownership",
+      "duplicates",
+      "old values"
+    ],
+    "successor": {
+      "order": [
+        "verify successor",
+        "append management rationale to CL",
+        "set predecessor S to 終売確定",
+        "verify both",
+        "complete review"
+      ],
+      "preserve": [
+        "description",
+        "images",
+        "history",
+        "official listing",
+        "official dates"
+      ],
+      "infer_official_dates": false,
+      "retroactive": false,
+      "resume": "same recorded approval and target only",
+      "completed_replay_writes": false
+    }
   }
 }

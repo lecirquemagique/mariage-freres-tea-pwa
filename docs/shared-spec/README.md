@@ -1,15 +1,15 @@
 # MARIAGE FRÈRES 共通本番仕様
 
-本書は2026-11-29に確認した稼働仕様の承認済み集約版。検索・香味・カード・受付結果表示のPWA UI公開版を記録する。GAS v98と既存業務規則は変更しない。Sheets配備状態は同ブックの「連携仕様」タブで確認する。ChatGPT予定実行からの参照は未検証。
+2026-12-18の公開PWAと通常公開GASを照合した。Sheetsの承認・配備状態は「連携仕様」を参照する。
 
 ## 本番版と共有仕様版を分ける
 
 |項目|確認値／状態|
 |---|---|
-|集約仕様版|mf-prod-v98-20261129.2|
-|稼働コードcommit|a0f61d47bda7775a733633c18f63551c64e8e281|
-|稼働GAS|v98、既存deployment URLを維持|
-|確認日時|2026-11-29T12:49:04.733Z|
+|集約仕様版|mf-prod-v103-20261218.1|
+|稼働コードcommit|9e2b95b09e9e663637719534ec5139bcc8a6e0cd|
+|稼働GAS|v103、既存deployment URLを維持|
+|確認日時|2026-12-17T17:35:36.513Z|
 |共有仕様自体の承認|approved（ユーザーの公開指示）|
 |共有仕様自体の公開|published（本固定commitの文書）|
 |Sheets連携仕様|本固定commit公開・read-back後に更新。最新状態はlive registry参照|
@@ -21,7 +21,7 @@
 
 - production-baseline.json: 確認済み業務規則、稼働版、出典、開発除外、共有成果物の状態。
 - master-headers.json: 2026-11-29にSheetsから実読した91列と既存調査キュー19列。master-columns.mdで位置と意味の確認範囲を示す。
-- sheets-registry.template.json: 将来の「連携仕様」A1:C23へ入れるtext値の案。空欄は未確定事項であり承認を捏造しない。
+- sheets-registry.template.json: 「連携仕様」A1:C23へ入れるtext値の案。空欄は未確定事項であり承認を捏造しない。
 - SHEETS.md: タブ／権限／承認／更新の設計。
 - TASK-SETUP.md: ユーザーが後で反映する固定参照手順案。今回タスクへ設定しない。
 - VERIFICATION.md: digest・参照試験・公開順序・rollback。
@@ -31,7 +31,7 @@
 
 ## Master列
 
-正本ブックID: `1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0`。対象「銘柄マスター」sheetId=1747235422、ヘッダーA1:CM1、現在91列。808は現在のグリッド行数であり銘柄件数ではない。
+正本ブックID: `1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0`。対象「銘柄マスター」sheetId=1747235422、ヘッダーA1:CM1、現在91列。
 
 重要列: A VersionKey、B Tリファレンス番号、S 現行ステータス、X 茶種タグ、CI Primary Reference、CJ 公式掲載状態、CK 公式未掲載確認開始日、CL 販売状態根拠／出典、CM 公式掲載根拠／出典。販売根拠と掲載根拠を兼用しない。画像、香味、茶種、URL、識別子の既存値をこの共有基盤で正規化しない。
 
@@ -48,7 +48,19 @@
 
 旧値「未掲載」は読み取り・表示をそのまま維持し、否定2分類へ変換しない。旧「掲載未確認」・未知値の表示fallbackは未確認だが保存値を変更しない。T2215-B01／T935-B01は十分な根拠が揃うまで未確認維持。
 
-掲載状態と販売状態は独立。掲載終了から終売を推測して上書きしない。「終売推定」は複数市場・季節／限定／休止／URL／REF変更を検討した根拠付き確認候補。「終売確定」は対象を特定するメーカー販売終了通知など直接資料が必要。CL販売根拠をCM掲載根拠で上書きしない。
+掲載状態と販売状態は独立。掲載終了から終売を推測して上書きしない。「終売推定」は複数市場・季節／限定／休止／URL／REF変更を検討した根拠付き確認候補。公式の終売を根拠とする「終売確定」は対象を特定するメーカー販売終了通知など直接資料が必要。CL販売根拠をCM掲載根拠で上書きしない。
+
+## 公開APIと検索
+
+GET の action=teaStart は現行T918を1件だけ rows に格納し、facets に産地・国と香味大分類の重複を除いた値を返す。全件の action=teaData は省略時も同じ。いずれも読取専用で、成功時は ok=true、rows、updatedAt（UTC）を返す。エラー時は ok=false と error を確認する。callback に有効な識別子を指定するとJSONPを返す。
+
+起動とリセットは検索欄を空にしてマルコ ポーロだけを表示。説明は段落を含めて全文表示する。最初の検索・絞り込み・範囲切替で全件を取得する。入力待ちは220msで、取得中の通信を共有する。初期データはlocalStorage、検索データはメモリで5分間再利用する。全件取得後は初期キャッシュを破棄する。Service Workerは更新時に画面資材を再取得し、外部API応答を保存しない。
+
+## 人間判定と後継版
+
+関係未確定の候補は確認内容と根拠を比較し、人間が販売SKU（既存キー）、新版（後継キー）、独立した新規銘柄（対象空欄）、保留、却下から選ぶ。新版案の自動作成は一意な現行親と説明・茶種等が揃ったTC／TBに限る。単純な承認や古い解決情報だけでは登録できない。検出ID、完全REF、VersionKey、SKU所有、重複、旧値を照合する。
+
+後継版の書込を読み戻した後、直前の現行版に限りCLに管理上の理由を追記しSを終売確定とする。説明、画像、履歴、公式掲載状態と日付を保持し、公式終売日を推測しない。両版を検証してレビューを完了する。同じ承認記録で中断から再開し、完了再送では再登録しない。既存の他銘柄への遡及なし。
 
 ## 茶種12分類
 
@@ -78,4 +90,4 @@ hybrid prefixはTFG/TJC/TA/TB/TC/TE/TF/TP/TJ。公式資料による親子根拠
 
 ## 出典
 
-公開commit固定の [掲載分類仕様](https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/a0f61d47bda7775a733633c18f63551c64e8e281/backend/official-listing-classification.md)、[茶種仕様](https://github.com/lecirquemagique/mariage-freres-tea-pwa/blob/a0f61d47bda7775a733633c18f63551c64e8e281/backend/tea-type-phase1.md)、同commitのmf-image-collector.gs／official-listing.gs／research-request.js、2026-11-29のMasterヘッダー実読、GAS v98の9source read-back。履歴文書の古い配備予定を現在状態の証明には使わない。
+PWAの正本はruntime_commitの画面資材。GASは公開版の読戻しを正本とし、GitHubのbackendと区別する。
