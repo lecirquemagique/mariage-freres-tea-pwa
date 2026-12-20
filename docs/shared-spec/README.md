@@ -1,14 +1,14 @@
 # MARIAGE FRÈRES 共通本番仕様
 
-2026-12-18の公開PWAと通常公開GASを照合した。Sheetsの承認・配備状態は「連携仕様」を参照する。
+2026-12-20に通常公開GASを更新。公開PWAは維持。Sheetsの承認・配備状態は「連携仕様」を参照する。
 
 ## 本番版と共有仕様版を分ける
 
 |項目|確認値／状態|
 |---|---|
-|集約仕様版|mf-prod-v103-20261218.1|
+|集約仕様版|mf-prod-v104-20261220.1|
 |稼働コードcommit|9e2b95b09e9e663637719534ec5139bcc8a6e0cd|
-|稼働GAS|v103、既存deployment URLを維持|
+|稼働GAS|v104、既存deployment URLを維持|
 |確認日時|2026-12-17T17:35:36.513Z|
 |共有仕様自体の承認|approved（ユーザーの公開指示）|
 |共有仕様自体の公開|published（本固定commitの文書）|
@@ -91,3 +91,7 @@ hybrid prefixはTFG/TJC/TA/TB/TC/TE/TF/TP/TJ。公式資料による親子根拠
 ## 出典
 
 PWAの正本はruntime_commitの画面資材。GASは公開版の読戻しを正本とし、GitHubのbackendと区別する。
+
+## 判定と共有URL調査
+
+通常公開GAS v104。N列の検証済み提案は内容不変の場合だけM列の承認で反映できる。O列の明示判定を優先し、関係未確定時は比較と人間の選択が必要。共有URLの調査では認証付きPOSTの inspectSharedUrlResearch と commitSharedUrlResearch で対象と検出ID・内容を照合する。自動承認やMaster登録は行わない。

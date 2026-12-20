@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v103-20261218.1",
-  "recorded_at": "2026-12-17T17:35:36.513Z",
+  "spec_version": "mf-prod-v104-20261220.1",
+  "recorded_at": "2026-12-20T10:41:28.769Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
     "github_commit": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd",
-    "gas_version": 103,
+    "gas_version": 104,
     "state": "verified",
-    "verification": "2026-12-18 JST. Pages runtime files, all nine published GAS sources, teaStart JSON and JSONP, teaData and registry headers verified."
+    "verification": "2026-12-20 JST. All nine GAS sources matched. PWA runtime unchanged."
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -131,9 +131,9 @@
       "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
     },
     {
-      "path": "GAS v103 published sources",
+      "path": "GAS v104 published sources",
       "verification": "All nine files matched the candidate. GitHub backend files are historical references only.",
-      "main_sha256": "a293f98d176fb80237dd328f8ad34351e5eceea7718fb8dc3d052faed1df2525"
+      "main_sha256": "0c928184eb6c895624e93e919c44a0e3e33e49e67f3a605d64ceb65fce043185"
     }
   ],
   "excluded_development": [
@@ -146,8 +146,8 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（PWA公開と連携仕様更新の指示）",
-    "approval_recorded_at": "2026-12-17T17:35:36.513Z"
+    "approved_by": "ユーザー（限定配備と仕様更新の指示）",
+    "approval_recorded_at": "2026-12-20T10:41:28.769Z"
   },
   "public_api": {
     "method": "GET",
@@ -198,7 +198,8 @@
       "既存銘柄の新バージョンとして追加",
       "新規銘柄として追加",
       "保留",
-      "却下"
+      "却下",
+      "既存銘柄を更新"
     ],
     "legacy_resolution_cannot_override_uncertainty": true,
     "validate": [
@@ -228,6 +229,12 @@
       "retroactive": false,
       "resume": "same recorded approval and target only",
       "completed_replay_writes": false
+    },
+    "approval": "M approval accepts a verified unchanged proposal in N. Explicit O takes precedence. Unresolved relationships require human comparison. Recheck target P before apply.",
+    "shared_url": {
+      "method": "authenticated POST",
+      "inspectSharedUrlResearch": "book and sheet guards, detection ID and optional candidate to verified matches",
+      "commitSharedUrlResearch": "scoped review insert or request completion with identity checks. No automatic approval or Master registration."
     }
   }
 }

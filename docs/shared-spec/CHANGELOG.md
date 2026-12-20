@@ -1,5 +1,9 @@
 # 共有仕様の変更履歴
 
+## mf-prod-v104-20261220.1
+
+通常公開GAS v104。N列の検証済み提案は内容不変の場合だけM列の承認で反映できる。O列の明示判定を優先し、関係未確定時は比較と人間の選択が必要。共有URLの調査では認証付きPOSTの inspectSharedUrlResearch と commitSharedUrlResearch で対象と検出ID・内容を照合する。自動承認やMaster登録は行わない。
+
 ## mf-prod-v103-20261218.1
 
 通常公開GAS v103、teaStart、全文表示、初期取得・キャッシュ、関係判定と後継版の管理上の終売を反映。Master列と調査キュー列は維持。
