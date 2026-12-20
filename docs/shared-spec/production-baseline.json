@@ -1,11 +1,11 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v104-20261220.1",
-  "recorded_at": "2026-12-20T10:41:28.769Z",
+  "spec_version": "mf-prod-v105-20261220.1",
+  "recorded_at": "2026-12-20T10:48:47.457Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
     "github_commit": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd",
-    "gas_version": 104,
+    "gas_version": 105,
     "state": "verified",
     "verification": "2026-12-20 JST. All nine GAS sources matched. PWA runtime unchanged."
   },
@@ -131,9 +131,9 @@
       "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
     },
     {
-      "path": "GAS v104 published sources",
+      "path": "GAS v105 published sources",
       "verification": "All nine files matched the candidate. GitHub backend files are historical references only.",
-      "main_sha256": "0c928184eb6c895624e93e919c44a0e3e33e49e67f3a605d64ceb65fce043185"
+      "main_sha256": "ed54521a2ab23d0e18338f5ca302e9d9244a0ca1f1e3e55676e8a18227ec8378"
     }
   ],
   "excluded_development": [
@@ -147,7 +147,7 @@
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
     "approved_by": "ユーザー（限定配備と仕様更新の指示）",
-    "approval_recorded_at": "2026-12-20T10:41:28.769Z"
+    "approval_recorded_at": "2026-12-20T10:48:47.457Z"
   },
   "public_api": {
     "method": "GET",
@@ -234,7 +234,8 @@
     "shared_url": {
       "method": "authenticated POST",
       "inspectSharedUrlResearch": "book and sheet guards, detection ID and optional candidate to verified matches",
-      "commitSharedUrlResearch": "scoped review insert or request completion with identity checks. No automatic approval or Master registration."
+      "commitSharedUrlResearch": "scoped review insert or request completion with identity checks. No automatic approval or Master registration.",
+      "write_verification": "Reserve a new row, flush, reopen by spreadsheet ID, verify sheet ID, unique detection ID, REF and candidate content."
     }
   }
 }

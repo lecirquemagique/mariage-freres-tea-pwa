@@ -15,7 +15,7 @@
     ],
     [
       "spec_version",
-      "mf-prod-v104-20261220.1",
+      "mf-prod-v105-20261220.1",
       "SHEETS.md参照"
     ],
     [
@@ -25,7 +25,7 @@
     ],
     [
       "gas_version",
-      "104",
+      "105",
       "SHEETS.md参照"
     ],
     [
@@ -45,12 +45,12 @@
     ],
     [
       "spec_digest",
-      "a5f526cb05c9952ead623a52ac98a4bf9cd6fcdbff8566b1575a21713a11fba9",
+      "6dfb4410987f50e0a786a61d232ab4059755702410b0c9f029ea019ff0bdaf5c",
       "canonical bundleのSHA-256。承認状態変更後は再計算"
     ],
     [
       "updated_at_utc",
-      "2026-12-20T10:41:28.769Z",
+      "2026-12-20T10:48:47.457Z",
       "SHEETS.md参照"
     ],
     [

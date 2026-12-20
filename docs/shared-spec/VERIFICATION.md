@@ -2,7 +2,7 @@
 
 ## 現行の照合基準
 
-通常公開GAS v104。PWAのruntime_commitは 9e2b95b09e9e663637719534ec5139bcc8a6e0cd。spec_commitは既存「連携仕様」の固定SHAを読む。週次照合ではmain先端が仕様のみの更新でも、runtime_commitの画面資材と公開Pagesを比較し、通常公開GASの版とbundleを独立照合する。過去の提案ファイルや固定テスト値を現行版に使わない。予定実行の接続権限は未検証。
+通常公開GAS v105。PWAのruntime_commitは 9e2b95b09e9e663637719534ec5139bcc8a6e0cd。spec_commitは既存「連携仕様」の固定SHAを読む。週次照合ではmain先端が仕様のみの更新でも、runtime_commitの画面資材と公開Pagesを比較し、通常公開GASの版とbundleを独立照合する。過去の提案ファイルや固定テスト値を現行版に使わない。予定実行の接続権限は未検証。
 
 ## ローカル検証
 

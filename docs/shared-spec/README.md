@@ -6,9 +6,9 @@
 
 |項目|確認値／状態|
 |---|---|
-|集約仕様版|mf-prod-v104-20261220.1|
+|集約仕様版|mf-prod-v105-20261220.1|
 |稼働コードcommit|9e2b95b09e9e663637719534ec5139bcc8a6e0cd|
-|稼働GAS|v104、既存deployment URLを維持|
+|稼働GAS|v105、既存deployment URLを維持|
 |確認日時|2026-12-17T17:35:36.513Z|
 |共有仕様自体の承認|approved（ユーザーの公開指示）|
 |共有仕様自体の公開|published（本固定commitの文書）|
@@ -94,4 +94,4 @@ PWAの正本はruntime_commitの画面資材。GASは公開版の読戻しを正
 
 ## 判定と共有URL調査
 
-通常公開GAS v104。N列の検証済み提案は内容不変の場合だけM列の承認で反映できる。O列の明示判定を優先し、関係未確定時は比較と人間の選択が必要。共有URLの調査では認証付きPOSTの inspectSharedUrlResearch と commitSharedUrlResearch で対象と検出ID・内容を照合する。自動承認やMaster登録は行わない。
+通常公開GAS v105。N列の検証済み提案は内容不変の場合だけM列の承認で反映できる。O列の明示判定を優先し、関係未確定時は比較と人間の選択が必要。共有URLの調査では認証付きPOSTの inspectSharedUrlResearch と commitSharedUrlResearch で対象と検出ID・内容を照合する。新規行を確保し、書込後にブックを開き直してシートID・検出ID・REF・候補内容を確認する。自動承認やMaster登録は行わない。

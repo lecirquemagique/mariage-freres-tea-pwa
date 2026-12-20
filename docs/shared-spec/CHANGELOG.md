@@ -1,5 +1,9 @@
 # 共有仕様の変更履歴
 
+## mf-prod-v105-20261220.1
+
+通常公開GAS v105。新規レビュー行の確保と別読取での照合を追加。N列の検証済み提案は内容不変の場合だけM列の承認で反映できる。O列の明示判定を優先し、関係未確定時は比較と人間の選択が必要。共有URLの調査では認証付きPOSTの inspectSharedUrlResearch と commitSharedUrlResearch で対象と検出ID・内容を照合する。自動承認やMaster登録は行わない。
+
 ## mf-prod-v104-20261220.1
 
 通常公開GAS v104。N列の検証済み提案は内容不変の場合だけM列の承認で反映できる。O列の明示判定を優先し、関係未確定時は比較と人間の選択が必要。共有URLの調査では認証付きPOSTの inspectSharedUrlResearch と commitSharedUrlResearch で対象と検出ID・内容を照合する。自動承認やMaster登録は行わない。
