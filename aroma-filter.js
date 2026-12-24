@@ -6,6 +6,7 @@
   const detail = value => aliases.get(search.normalize(value)) || String(value || '').normalize('NFKC').trim();
   const major = value => String(value || '').trim() === '果実・フルーツ' ? '果実' : String(value || '').trim();
   const tags = (value, kind) => [...new Set(split(value).map(kind === 'major' ? major : detail))];
+  const directDetails = ['ミント','ベルガモット'];
   // Explicit UI taxonomy; this never updates Master values.
   const categoryDetails = {
     '花': ['ジャスミン','ローズ','バラ','蘭','ラヴェンダー','ラベンダー','白い花','菊','キク','蓮','桜','木蓮','モーヴ','イランイラン','牡丹','青い花','矢車菊','ポピー','キンセンカ','ハイビスカス','ヴァイオレット'],
@@ -15,7 +16,6 @@
     'カカオ': ['チョコレート','カカオ','カカオ豆','キャラメルチョコレート'],
     'ナッツ': ['アーモンド','ヘーゼルナッツ','ノワゼット','ピスタチオ'],
     'スパイス': ['シナモン','カルダモン','クローブ','クローヴ','ショウガ','ジンジャー','ペッパー','胡椒','こしょう','ピンクペッパー','アニス','サフラン'],
-    'ミント': ['ミント'],
     '果実': ['マスカット','アプリコット','ピーチ','チェリー','ライチ','パイナップル','アップル','イチジク','グアバ','ザクロ','カリン','メロン','果実'],
     'ハーブ': ['ヴァーベナ','アンジェリカ','カンゾウ','植物香'],
     'ウッディ': ['木質','黒檀','白檀','竹','シダー'],
@@ -40,7 +40,7 @@
     }
     return [...counts].map(([label,count]) => ({label,count})).sort((a,b) => b.count-a.count || a.label.localeCompare(b.label,'ja'));
   }
-  const api = { major, detail, tags, matches, details, categoryDetails };
+  const api = { major, detail, tags, matches, details, categoryDetails, directDetails };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MFAromaFilter = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

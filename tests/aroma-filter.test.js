@@ -38,3 +38,19 @@ test('explicit taxonomy excludes co-occurring tags from unrelated categories',()
  assert.deepEqual(labels(['花','ベリー']),['カシス','ブルーベリー','ジャスミン','ローズ','蘭'].sort());
  assert.deepEqual(labels(['未定義分類']),[]);
 });
+test('direct details match explicit tags independently of the parent and retain AND semantics',()=>{
+ const mint={'香味大分類':'ハーブ','香味詳細タグ':'ミント'};
+ const mixed={'香味大分類':'柑橘、ハーブ','香味詳細タグ':'ベルガモット、ミント'};
+ const match=(row,major,detail)=>aroma.matches(row['香味大分類'],new Set(major),'major') &&
+   aroma.matches(row['香味詳細タグ'],new Set(detail),'detail');
+ assert.deepEqual(aroma.directDetails,['ミント','ベルガモット']);
+ assert.equal(match(mint,[],['ミント']),true);
+ assert.equal(match({'香味大分類':'ハーブ'},[],['ミント']),false);
+ assert.equal(match({'香味大分類':'ミント'},[],['ミント']),false);
+ assert.equal(match(mixed,[],['ベルガモット']),true);
+ assert.equal(match({'香味大分類':'柑橘','香味詳細タグ':'レモン'},[],['ベルガモット']),false);
+ assert.equal(match(mint,['ハーブ'],['ミント']),true);
+ assert.equal(match(mint,['柑橘'],['ミント']),false);
+ assert.equal(match(mixed,['柑橘'],['ベルガモット','ミント']),true);
+ assert.equal(match(mint,[],['ベルガモット','ミント']),false);
+});

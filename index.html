@@ -632,6 +632,10 @@
     .detail-filters{margin-top:14px;padding:12px;border:1px solid #514027;border-radius:8px}
     .detail-filters[hidden]{display:none}
     .detail-filters .chips{max-height:220px;overflow:auto}
+    #directDetailChips .chip{min-height:44px}
+    #directDetailChips{margin-bottom:12px}
+    details.section>summary:before{content:'▸'}
+    details.section[open]>summary:before{content:'▾'}
     .name{display:block;margin:9px 0;overflow-wrap:anywhere}
     .visuals{margin:12px 0;border-radius:6px;overflow:hidden}
     .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -717,17 +721,20 @@
       </div>
     </fieldset>
     <p id="salesMigrationNotice" class="sales-migration-notice" hidden>掲載状況を確認中の銘柄も表示しています。</p>
-    <div class="section">
-      <div class="section-title">
+    <details class="section" open>
+      <summary class="section-title">
         香り・風味
         <span class="hint">複数選択＝AND</span>
-      </div>
-      <div id="aromaChips" class="chips"></div>
+      </summary>
+      <div class="section-title" id="directDetailTitle">詳細香味</div>
+      <div id="directDetailChips" class="chips" role="group" aria-labelledby="directDetailTitle"></div>
+      <div class="section-title" id="majorAromaTitle">大分類</div>
+      <div id="aromaChips" class="chips" role="group" aria-labelledby="majorAromaTitle"></div>
       <section id="detailAromaArea" class="detail-filters" hidden aria-labelledby="detailAromaTitle">
-        <div class="section-title" id="detailAromaTitle">詳細香味 <span class="hint">複数選択＝AND</span></div>
+        <div class="section-title" id="detailAromaTitle">その他の詳細香味 <span class="hint">複数選択＝AND</span></div>
         <div id="detailChips" class="chips"></div>
       </section>
-    </div>
+    </details>
 
     <details class="advanced-filters">
       <summary>条件で絞り込む <span class="hint">茶種・産地・楽しみ方・時間帯</span></summary>
@@ -1173,7 +1180,7 @@ function renderAromaChips(){
 
   uniq(
     (facets['香味大分類'] || R.map(r=>r['香味大分類'])).flatMap(v=>MFAromaFilter.tags(v,'major'))
-  ).forEach(x=>
+  ).filter(x=>x!=='ミント').forEach(x=>
 
     box.appendChild(
 
@@ -1202,7 +1209,7 @@ function renderAromaChips(){
 
 
 function availableDetails(){
-  return MFAromaFilter.details(R,aromaSel).map(x=>x.label);
+  return [...MFAromaFilter.directDetails,...MFAromaFilter.details(R,aromaSel).map(x=>x.label)];
 }
 
 function pruneDetails(){
@@ -1219,21 +1226,24 @@ function pruneDetails(){
 }
 
 
+function detailChip(label){
+  const button=chip(label,detailSel.has(label),'detail',()=>{
+    detailSel.has(label)?detailSel.delete(label):detailSel.add(label);
+    renderDetailChips();render();
+  });
+  button.dataset.tag=label;
+  return button;
+}
+
 function renderDetailChips(){
+  $('directDetailChips').replaceChildren(...MFAromaFilter.directDetails.map(detailChip));
   const box=$('detailChips');
   box.innerHTML='';
   $('detailAromaArea').hidden=!aromaSel.size;
   if(!aromaSel.size) return;
-  const vals=MFAromaFilter.details(R,aromaSel);
-  if(!vals.length){box.textContent='該当する詳細タグはありません';return;}
-  vals.forEach(({label})=>{
-    const button=chip(label,detailSel.has(label),'detail',()=>{
-      detailSel.has(label)?detailSel.delete(label):detailSel.add(label);
-      renderDetailChips();render();
-    });
-    button.dataset.tag=label;
-    box.appendChild(button);
-  });
+  const vals=MFAromaFilter.details(R,aromaSel).filter(({label})=>!MFAromaFilter.directDetails.includes(label));
+  if(!vals.length){box.textContent='その他の詳細タグはありません';return;}
+  vals.forEach(({label})=>box.appendChild(detailChip(label)));
 }
 
 function hasSearchCriteria(){
