@@ -1028,7 +1028,23 @@ function canonicalTeaTypes(value) {
 
 function fillTeaTypes(){
   const e=$('tea');
-  TEA_TYPE_ORDER.forEach(x=>e.add(new Option(x,x)));
+  TEA_TYPE_ORDER.forEach(x=>e.add(new Option(x==='後発酵茶'?'黒茶・後発酵茶':x,x)));
+}
+
+function teaTypesForRow(row){
+  const parsed=parseTeaTypes(row['茶種タグ']);
+  // Use the book's explicit classification while the supplementary tag is pending.
+  if(parsed.tags.includes('プーアル茶') && !parsed.tags.includes('後発酵茶') &&
+    (row['黒い本カテゴリ']==='中国の後発酵茶' ||
+      String(row['黒い本説明']||'').startsWith('中国の後発酵茶であるプーアル茶'))){
+    parsed.tags.push('後発酵茶');
+  }
+  return parsed;
+}
+
+function teaTypesForDisplay(row){
+  const parsed=teaTypesForRow(row);
+  return [...parsed.tags,...parsed.unknown.map(tag=>tag==='黒茶'?'確認中':tag)];
 }
 
 function hasAll(value,set){
@@ -1269,8 +1285,9 @@ function matches(r){
   if (!MFTeaSearch.matches(r, $('q').value, FREE_TEXT_SEARCH_FIELDS)) return false;
 
   if($('tea').value){
-    const parsedTeaTypes=parseTeaTypes(r['茶種タグ']);
-    const teaTypes=parsedTeaTypes.unknown.length ? [] : parsedTeaTypes.tags;
+    const parsedTeaTypes=teaTypesForRow(r);
+    // Only the legacy token is unresolved. Keep independently confirmed tags.
+    const teaTypes=parsedTeaTypes.unknown.some(tag=>tag!=='黒茶') ? [] : parsedTeaTypes.tags;
 
     if(
       !teaTypes.includes(
@@ -1544,7 +1561,7 @@ function render(){
       const missing=MFTeaCard.missingInfo(r).map(x=>x==='現在公式説明なし'?'公式説明なし':x);
       const description=String(r['現在の公式説明']||r['黒い本説明']||'').trim();
       const tags=[...new Set([
-        ...[...parseTeaTypes(r['茶種タグ']).tags,...parseTeaTypes(r['茶種タグ']).unknown],...sp(r['産地・国']).slice(0,1),
+        ...teaTypesForDisplay(r),...sp(r['産地・国']).slice(0,1),
         ...sp(r['産地・地域／茶園']).slice(0,1),...sp(r['香味大分類']).map(MFAromaFilter.major).slice(0,2),
         ...MFAromaFilter.tags(r['香味詳細タグ'],'detail').slice(0,2)
       ])].slice(0,6);
