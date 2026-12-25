@@ -9,7 +9,7 @@ A1:C23。A1=key、B1=value、C1=description。A2:A23は契約キー22個、B列�
 |key|値／条件|
 |---|---|
 |registry_schema_version|1。registry形式の互換版|
-|spec_version|mf-prod-v105-20261220.1（承認済み公開版）|
+|spec_version|mf-prod-v107-20261225.1（承認済み公開版）|
 |runtime_commit|アプリ稼働commitの完全40桁SHA|
 |gas_version|稼働版105をtext保存|
 |spec_commit|共有仕様を含む実在する完全SHA。再利用用templateでは空欄|
@@ -31,7 +31,7 @@ A1:C23。A1=key、B1=value、C1=description。A2:A23は契約キー22個、B列�
 |sales_policy|independent|
 |write_policy|human_approval_required|
 
-本番稼働版と共有基盤の公開状態は別。v105が稼働中でも、新設registryが未公開ならdeployment_status=draft。公開後の最終状態はapproval_status=approved、deployment_status=verified、sheet_registry_status=verified。
+本番稼働版と共有基盤の公開状態は別。v107が稼働中でも、新設registryが未公開ならdeployment_status=draft。公開後の最終状態はapproval_status=approved、deployment_status=verified、sheet_registry_status=verified。
 
 安全要約は上記4キーとREADMEの規則を合わせて読む。summaryだけで新分類を確定しない。JSON templateはdraftのためvalidatorの運用ゲートを通過しない。spec_commit／URL／承認欄を埋めただけでも実読確認なしに有効化しない。
 

@@ -2,7 +2,7 @@
 
 ## 現行の照合基準
 
-通常公開GAS v105。PWAのruntime_commitは 9e2b95b09e9e663637719534ec5139bcc8a6e0cd。spec_commitは既存「連携仕様」の固定SHAを読む。週次照合ではmain先端が仕様のみの更新でも、runtime_commitの画面資材と公開Pagesを比較し、通常公開GASの版とbundleを独立照合する。過去の提案ファイルや固定テスト値を現行版に使わない。予定実行の接続権限は未検証。
+通常公開GAS v107。PWAのruntime_commitは 8debb5df3f2f3b39b8fed668c92e8b5aad05991b。spec_commitは既存「連携仕様」の固定SHAを読む。週次照合ではmain先端が仕様のみの更新でも、runtime_commitの画面資材と公開Pagesを比較し、通常公開GASの版とbundleを独立照合する。過去の提案ファイルや固定テスト値を現行版に使わない。予定実行の接続権限は未検証。
 
 ## ローカル検証
 
@@ -39,3 +39,7 @@ task実行アクセスが未確認でも本番データ更新を始めない。�
 変更前registryのtext／meta／digestと仕様固定SHAを保存。失敗時は同じ新tab内を旧verified版へ限定復帰しread-backする。初回で旧版がなければpending/draftとして更新判断を止め、ニュースは継続。既存Masterやqueueを巻き戻さない。新tab削除は別承認でありrollbackの必須操作にしない。
 
 仕様文書の問題は旧commit固定版へregistry参照を戻す。旧仕様に合わない業務releaseを既に配備していた場合は、文書だけを戻して整合したことにせず別途release rollback判断が必要。
+
+## 2026-12-25の配備確認
+
+通常公開GASの9ソース、公開資材11点、Service Workerのキャッシュ、teaStart・teaData、390pxの直接選択と表示範囲を照合した。Masterの列定義は91列、調査キューの対象列は19列。

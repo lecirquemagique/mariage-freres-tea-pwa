@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v105-20261220.1",
-  "recorded_at": "2026-12-20T10:48:47.457Z",
+  "spec_version": "mf-prod-v107-20261225.1",
+  "recorded_at": "2026-12-25T02:54:43.111Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
-    "github_commit": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd",
-    "gas_version": 105,
+    "github_commit": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b",
+    "gas_version": 107,
     "state": "verified",
-    "verification": "2026-12-20 JST. All nine GAS sources matched. PWA runtime unchanged."
+    "verification": "2026-12-25 JST. Verified nine GAS sources, public PWA assets, Service Worker, aroma filters and teaStart/teaData."
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -104,36 +104,36 @@
   "sources": [
     {
       "path": "index.html",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
       "path": "sales-state.js",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
       "path": "service-worker.js",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
       "path": "research-request.js",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
       "path": "tea-search.js",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
       "path": "aroma-filter.js",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
       "path": "tea-card.js",
-      "ref": "9e2b95b09e9e663637719534ec5139bcc8a6e0cd"
+      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
     },
     {
-      "path": "GAS v105 published sources",
+      "path": "GAS v107 published sources",
       "verification": "All nine files matched the candidate. GitHub backend files are historical references only.",
-      "main_sha256": "ed54521a2ab23d0e18338f5ca302e9d9244a0ca1f1e3e55676e8a18227ec8378"
+      "main_sha256": "2907e8d2ccc80ab717d0734fe8d167657af39d21d01b5285708207b08290a291"
     }
   ],
   "excluded_development": [
@@ -146,8 +146,8 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（限定配備と仕様更新の指示）",
-    "approval_recorded_at": "2026-12-20T10:48:47.457Z"
+    "approved_by": "ユーザー（香味分類・モバイルUIの配備と仕様更新の指示）",
+    "approval_recorded_at": "2026-12-25T02:54:43.111Z"
   },
   "public_api": {
     "method": "GET",
@@ -237,5 +237,13 @@
       "commitSharedUrlResearch": "scoped review insert or request completion with identity checks. No automatic approval or Master registration.",
       "write_verification": "Reserve a new row, flush, reopen by spreadsheet ID, verify sheet ID, unique detection ID, REF and candidate content."
     }
+  },
+  "aroma": {
+    "major": "香味大分類",
+    "detail": "香味詳細タグ",
+    "mint": "ハーブ＋詳細ミント。飲み方だけの記述は除外。",
+    "caramel": "甘香・菓子＋根拠の具体的な詳細。検索の同義語は保存値に適用しない。",
+    "malt": "香りの根拠がある場合に詳細モルト。既存の大分類モルトも検索対象。",
+    "mobile": "詳細タグは親の選択なしに使用可能。親子の併用はAND。表示範囲は結果件数の右側。"
   }
 }
