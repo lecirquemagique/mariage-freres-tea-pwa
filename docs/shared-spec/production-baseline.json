@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v108-20261225.2",
-  "recorded_at": "2026-12-25T09:07:24.018Z",
+  "spec_version": "mf-prod-v108-20261225.3",
+  "recorded_at": "2026-12-25T12:02:54.802Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
-    "github_commit": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b",
+    "github_commit": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8",
     "gas_version": 108,
     "state": "verified",
-    "verification": "2026-12-25 JST. GAS v108 retained. Verified public PWA assets, Service Worker, tea type filters and teaStart/teaData."
+    "verification": "2026-12-25 JST. GAS v108 retained. Verified public PWA assets, Service Worker, compact tea cards at 390px and 1440px."
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -122,31 +122,31 @@
   "sources": [
     {
       "path": "index.html",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "sales-state.js",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "service-worker.js",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "research-request.js",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "tea-search.js",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "aroma-filter.js",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "tea-card.js",
-      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
+      "ref": "62f2bd88ea4aa2fe06b0b14e031c4916a217a0d8"
     },
     {
       "path": "GAS v108 published sources",
@@ -165,8 +165,8 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（後発酵茶の公開と仕様更新の指示）",
-    "approval_recorded_at": "2026-12-25T09:07:24.018Z"
+    "approved_by": "ユーザー（銘柄カードの公開と仕様更新の指示）",
+    "approval_recorded_at": "2026-12-25T12:02:54.802Z"
   },
   "public_api": {
     "method": "GET",
