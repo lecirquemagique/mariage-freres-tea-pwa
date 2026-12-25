@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v108-20261225.1",
-  "recorded_at": "2026-12-25T06:13:41.472Z",
+  "spec_version": "mf-prod-v108-20261225.2",
+  "recorded_at": "2026-12-25T09:07:24.018Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
-    "github_commit": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1",
+    "github_commit": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b",
     "gas_version": 108,
     "state": "verified",
-    "verification": "2026-12-25 JST. Verified all nine GAS sources, public PWA assets, Service Worker, tea type filters and teaStart/teaData."
+    "verification": "2026-12-25 JST. GAS v108 retained. Verified public PWA assets, Service Worker, tea type filters and teaStart/teaData."
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -77,6 +77,13 @@
         "熟成茶",
         "smoky tea"
       ]
+    },
+    "post_fermented_filter": {
+      "label": "黒茶・後発酵茶",
+      "value": "後発酵茶",
+      "pu_erh": "プーアル茶",
+      "legacy_black_tea": "確認中",
+      "verified_by": "explicit evidence for post-fermentation"
     }
   },
   "identity": {
@@ -115,31 +122,31 @@
   "sources": [
     {
       "path": "index.html",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "sales-state.js",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "service-worker.js",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "research-request.js",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "tea-search.js",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "aroma-filter.js",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "tea-card.js",
-      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
+      "ref": "9db2255d5366d6a292f55a1d69e84dc7ad2bd84b"
     },
     {
       "path": "GAS v108 published sources",
@@ -158,8 +165,8 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（紅茶分類の本番移行と仕様更新の指示）",
-    "approval_recorded_at": "2026-12-25T06:13:41.472Z"
+    "approved_by": "ユーザー（後発酵茶の公開と仕様更新の指示）",
+    "approval_recorded_at": "2026-12-25T09:07:24.018Z"
   },
   "public_api": {
     "method": "GET",
