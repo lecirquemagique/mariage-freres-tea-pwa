@@ -10,6 +10,7 @@
     ['ラヴェンダー','ラベンダー'],
     ['ミント','mint','menthe'],
     ['キャラメル','カラメル','caramel'],
+    ['モルト','麦芽','malt'],
     ['アーモンド','almond','amande'],
     ['マロン','chestnut','marron'],
     ['ジンジャー','ショウガ','ginger','gingembre'],

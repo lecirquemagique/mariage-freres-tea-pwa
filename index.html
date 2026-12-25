@@ -617,12 +617,18 @@
     }
   /* Search-first layout; existing filter semantics remain unchanged. */
     .filters{position:static}
-    .scope-control{border:0;padding:0;margin:16px 0 8px;min-width:0}
-    .scope-control legend{font-size:13px;margin-bottom:8px;color:#eddaa9}
-    .scope-segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #79613b;border-radius:8px;overflow:hidden}
+    .filters:has(.scope-picker[open]){position:relative;top:auto;z-index:5}
+    .scope-picker{position:relative;flex:none;margin-left:auto}
+    .scope-picker>summary{display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 13px;min-height:44px;border:1px solid #79613b;border-radius:8px;color:#f4dfad;font-size:14px;list-style:none}
+    .scope-picker>summary::-webkit-details-marker{display:none}
+    .scope-picker>summary:after{content:'▾';font-size:12px;color:var(--gold2)}
+    .scope-picker[open]>summary:after{content:'▴'}
+    .scope-control{position:absolute;right:0;top:calc(100% + 6px);z-index:10;box-sizing:border-box;width:min(244px,calc(100vw - 32px));min-width:0;border:1px solid #79613b;padding:10px 12px;margin:0;background:#181511;border-radius:9px;box-shadow:0 10px 24px #0009}
+    .scope-control legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .scope-segments{display:grid;gap:3px;overflow:hidden}
     .scope-segments label{position:relative;cursor:pointer}
     .scope-segments input{position:absolute;opacity:0;width:1px;height:1px}
-    .scope-segments span{display:flex;min-height:46px;align-items:center;justify-content:center;font-size:14px;color:#e5d6ba}
+    .scope-segments span{display:flex;min-height:44px;align-items:center;padding:0 12px;border-radius:5px;font-size:14px;color:#e5d6ba}
     .scope-segments input:checked+span{background:#d5b477;color:#17120b;font-weight:700}
     .scope-segments input:focus-visible+span{outline:3px solid #fff;outline-offset:-4px}
     .advanced-filters{margin:14px 0}
@@ -632,8 +638,11 @@
     .detail-filters{margin-top:14px;padding:12px;border:1px solid #514027;border-radius:8px}
     .detail-filters[hidden]{display:none}
     .detail-filters .chips{max-height:220px;overflow:auto}
-    #directDetailChips .chip{min-height:44px}
-    #directDetailChips{margin-bottom:12px}
+    .aroma-pair{display:inline-flex;align-items:center;gap:4px;flex:none}
+    .aroma-pair .detail{position:relative;margin-left:5px;background:#17140f;color:#c2b399;border-color:#51442e;font-size:11px;padding:6px 8px;min-height:36px}
+    .aroma-pair .detail:before{content:'';position:absolute;right:100%;top:50%;width:10px;height:1px;background:#77613b}
+    .aroma-pair .detail.on{color:#ffe8ad;border-color:var(--gold2)}
+    #meta{font-size:13px}
     details.section>summary:before{content:'▸'}
     details.section[open]>summary:before{content:'▾'}
     .name{display:block;margin:9px 0;overflow-wrap:anywhere}
@@ -712,24 +721,12 @@
     </div>
 
     <p id="searchHelp" class="hint">言葉をスペースで区切ると、すべてに一致する銘柄を探せます。</p>
-    <fieldset class="scope-control" id="displayScope">
-      <legend>表示範囲</legend>
-      <div class="scope-segments">
-        <label><input type="radio" name="displayScope" value="shopping" checked><span>買い物</span></label>
-        <label><input type="radio" name="displayScope" value="all"><span>すべて</span></label>
-        <label><input type="radio" name="displayScope" value="past"><span>過去・終売</span></label>
-      </div>
-    </fieldset>
-    <p id="salesMigrationNotice" class="sales-migration-notice" hidden>掲載状況を確認中の銘柄も表示しています。</p>
-    <details class="section" open>
+    <details class="section" id="aromaFilter" open>
       <summary class="section-title">
         香り・風味
         <span class="hint">複数選択＝AND</span>
       </summary>
-      <div class="section-title" id="directDetailTitle">詳細香味</div>
-      <div id="directDetailChips" class="chips" role="group" aria-labelledby="directDetailTitle"></div>
-      <div class="section-title" id="majorAromaTitle">大分類</div>
-      <div id="aromaChips" class="chips" role="group" aria-labelledby="majorAromaTitle"></div>
+      <div id="aromaChips" class="chips" role="group" aria-label="香り・風味"></div>
       <section id="detailAromaArea" class="detail-filters" hidden aria-labelledby="detailAromaTitle">
         <div class="section-title" id="detailAromaTitle">その他の詳細香味 <span class="hint">複数選択＝AND</span></div>
         <div id="detailChips" class="chips"></div>
@@ -788,8 +785,20 @@
 
     </details>
     <div class="meta-row">
-      <span id="meta"></span>
+      <span id="meta" aria-live="polite"></span>
       <span id="active" class="active"></span>
+      <details class="scope-picker" id="scopePicker">
+        <summary id="scopeSummary" aria-label="表示範囲：買い物">買い物</summary>
+        <fieldset class="scope-control" id="displayScope">
+          <legend>表示範囲</legend>
+          <div class="scope-segments">
+            <label><input type="radio" name="displayScope" value="shopping" checked><span>買い物</span></label>
+            <label><input type="radio" name="displayScope" value="all"><span>すべて</span></label>
+            <label><input type="radio" name="displayScope" value="past"><span>過去・終売</span></label>
+          </div>
+          <p id="salesMigrationNotice" class="sales-migration-notice" hidden>掲載状況を確認中の銘柄も表示しています。</p>
+        </fieldset>
+      </details>
     </div>
 
   </div>
@@ -872,6 +881,8 @@ const FREE_TEXT_SEARCH_FIELDS=[
 const $=x=>document.getElementById(x);
 const getScope=()=>document.querySelector('input[name="displayScope"]:checked').value;
 const setScope=value=>{document.querySelector('input[name="displayScope"][value="'+value+'"]').checked=true;};
+const scopeLabels={shopping:'買い物',all:'すべて',past:'過去・終売'};
+const aromaChildren={'ハーブ':'ミント','柑橘':'ベルガモット','甘香・菓子':'キャラメル'};
 
 const sp=s=>
   String(s||'')
@@ -1175,36 +1186,25 @@ function matchesTime(value,selected){
 
 function renderAromaChips(){
   const box=$('aromaChips');
-
-  box.innerHTML='';
-
-  uniq(
-    (facets['香味大分類'] || R.map(r=>r['香味大分類'])).flatMap(v=>MFAromaFilter.tags(v,'major'))
-  ).filter(x=>x!=='ミント').forEach(x=>
-
-    box.appendChild(
-
-      chip(
-        x,
-        aromaSel.has(x),
-        '',
-        ()=>{
-
-          aromaSel.has(x)
-            ? aromaSel.delete(x)
-            : aromaSel.add(x);
-
-          pruneDetails();
-          renderAromaChips();
-          renderDetailChips();
-          render();
-
-        }
-      )
-
-    )
-
-  );
+  const majors=(facets['香味大分類'] || R.map(r=>r['香味大分類'])).flatMap(v=>MFAromaFilter.tags(v,'major'));
+  box.replaceChildren();
+  for(const x of uniq([...majors,...Object.keys(aromaChildren),'モルト'])){
+    if(x==='ミント'||x==='キャラメル') continue;
+    if(x==='モルト'){box.appendChild(detailChip(x));continue;}
+    const parent=chip(x,aromaSel.has(x),'',()=>{
+      aromaSel.has(x)?aromaSel.delete(x):aromaSel.add(x);
+      pruneDetails();
+      renderAromaChips();
+      renderDetailChips();
+      render();
+    });
+    const child=aromaChildren[x];
+    if(!child){box.appendChild(parent);continue;}
+    const pair=document.createElement('div');
+    pair.className='aroma-pair';
+    pair.append(parent,detailChip(child));
+    box.appendChild(pair);
+  }
 }
 
 
@@ -1227,8 +1227,10 @@ function pruneDetails(){
 
 
 function detailChip(label){
-  const button=chip(label,detailSel.has(label),'detail',()=>{
+  const button=chip(label==='モルト'?'モルト（麦芽）':label,detailSel.has(label),'detail',()=>{
     detailSel.has(label)?detailSel.delete(label):detailSel.add(label);
+    button.classList.toggle('on',detailSel.has(label));
+    button.setAttribute('aria-pressed',String(detailSel.has(label)));
     renderDetailChips();render();
   });
   button.dataset.tag=label;
@@ -1236,7 +1238,6 @@ function detailChip(label){
 }
 
 function renderDetailChips(){
-  $('directDetailChips').replaceChildren(...MFAromaFilter.directDetails.map(detailChip));
   const box=$('detailChips');
   box.innerHTML='';
   $('detailAromaArea').hidden=!aromaSel.size;
@@ -1331,7 +1332,7 @@ function matches(r){
 
   if(
     detailSel.size &&
-    !MFAromaFilter.matches(r['香味詳細タグ'],detailSel,'detail')
+    !MFAromaFilter.matchesDetails(r,detailSel)
   ){
     return false;
   }
@@ -1386,7 +1387,7 @@ function matches(r){
 
 
 function activeText(){
-  const a=['表示範囲:'+({shopping:'買い物',all:'すべて',past:'過去・終売'}[getScope()]||'買い物')];
+  const a=[];
 
   if($('tea').value){
     a.push(
@@ -1497,6 +1498,10 @@ function requestCatalog(){
 
 function render(){
   clearTimeout(timerId);
+  const label=scopeLabels[getScope()];
+  $('scopeSummary').textContent=label;
+  $('scopeSummary').setAttribute?.('aria-label','表示範囲：'+label);
+  $('salesMigrationNotice').hidden = salesMigrationComplete || getScope() !== 'shopping';
   if(!ready) return;
   const home=isHome();
   if(home && !loading && !refreshing && Date.now()-Math.max(startAt,catalogAt)>=catalogTTL){
@@ -1510,7 +1515,6 @@ function render(){
       .finally(()=>{refreshing=false;});
   }
   if(!home && (!catalogAt || Date.now()-catalogAt>=catalogTTL)) return requestCatalog();
-  $('salesMigrationNotice').hidden = salesMigrationComplete || getScope() !== 'shopping';
 
   const a=
     home ? homeRows(R) : R.filter(matches);
@@ -1615,6 +1619,7 @@ function reset(){
   );
 
   setScope('shopping');
+  $('scopePicker').open=false;
 
   aromaSel.clear();
   detailSel.clear();
@@ -1835,6 +1840,23 @@ $('reset').addEventListener(
 
 
 applyBrand();
+if(window.matchMedia('(max-width:700px)').matches) $('aromaFilter').open=false;
+const scopePicker=$('scopePicker');
+$('displayScope').addEventListener('click',event=>{
+  if(event.target.name==='displayScope'){
+    scopePicker.open=false;
+    $('scopeSummary').focus();
+  }
+});
+document.addEventListener('pointerdown',event=>{
+  if(!scopePicker.contains(event.target)) scopePicker.open=false;
+});
+scopePicker.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && scopePicker.open){
+    scopePicker.open=false;
+    $('scopeSummary').focus();
+  }
+});
 window.addEventListener('pageshow',event=>{if(event.persisted) render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden && isHome()) render();});
 
