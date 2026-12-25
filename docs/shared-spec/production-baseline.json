@@ -1,13 +1,13 @@
 {
   "contract_schema_version": 1,
-  "spec_version": "mf-prod-v107-20261225.1",
-  "recorded_at": "2026-12-25T02:54:43.111Z",
+  "spec_version": "mf-prod-v108-20261225.1",
+  "recorded_at": "2026-12-25T06:13:41.472Z",
   "runtime": {
     "github_repository": "lecirquemagique/mariage-freres-tea-pwa",
-    "github_commit": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b",
-    "gas_version": 107,
+    "github_commit": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1",
+    "gas_version": 108,
     "state": "verified",
-    "verification": "2026-12-25 JST. Verified nine GAS sources, public PWA assets, Service Worker, aroma filters and teaStart/teaData."
+    "verification": "2026-12-25 JST. Verified all nine GAS sources, public PWA assets, Service Worker, tea type filters and teaStart/teaData."
   },
   "master": {
     "spreadsheet_id": "1QPMtFh4-FpeHuhA9ymYVJfwiXiNZhXUcNjgf0lrFO-0",
@@ -51,7 +51,7 @@
   },
   "tea_types": {
     "vocabulary": [
-      "黒茶",
+      "紅茶",
       "青茶",
       "緑茶",
       "白茶",
@@ -66,7 +66,18 @@
     ],
     "canonical_separator": "、",
     "middle_dot_is_separator": false,
-    "unknown_terms_not_silently_added": true
+    "unknown_terms_not_silently_added": true,
+    "black_tea_migration": {
+      "status": "verified",
+      "black_tea": "紅茶",
+      "dark_tea": "後発酵茶",
+      "pu_erh": "プーアル茶",
+      "unverified": [
+        "黒茶",
+        "熟成茶",
+        "smoky tea"
+      ]
+    }
   },
   "identity": {
     "exact_version_required": true,
@@ -104,36 +115,37 @@
   "sources": [
     {
       "path": "index.html",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
       "path": "sales-state.js",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
       "path": "service-worker.js",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
       "path": "research-request.js",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
       "path": "tea-search.js",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
       "path": "aroma-filter.js",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
       "path": "tea-card.js",
-      "ref": "8debb5df3f2f3b39b8fed668c92e8b5aad05991b"
+      "ref": "8dcc7cd55c2b7bee7b68d1e0e033e98472c3a3e1"
     },
     {
-      "path": "GAS v107 published sources",
+      "path": "GAS v108 published sources",
       "verification": "All nine files matched the candidate. GitHub backend files are historical references only.",
-      "main_sha256": "2907e8d2ccc80ab717d0734fe8d167657af39d21d01b5285708207b08290a291"
+      "main_sha256": "b04e74e68f5aa0cead8b22a2908df6100f65e9ebc84ef460887c22518dde66d9",
+      "master_audit_sha256": "c69591731771efcf74807271efd7eee87af80d26437cdad3aa125c96778834da"
     }
   ],
   "excluded_development": [
@@ -146,8 +158,8 @@
     "publication": "published",
     "sheets_registry": "see_live_registry",
     "task_runtime_access": "unverified",
-    "approved_by": "ユーザー（香味分類・モバイルUIの配備と仕様更新の指示）",
-    "approval_recorded_at": "2026-12-25T02:54:43.111Z"
+    "approved_by": "ユーザー（紅茶分類の本番移行と仕様更新の指示）",
+    "approval_recorded_at": "2026-12-25T06:13:41.472Z"
   },
   "public_api": {
     "method": "GET",

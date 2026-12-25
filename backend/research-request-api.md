@@ -1,6 +1,6 @@
 # カード調査受付
 
-現行の通常公開GAS v107。版とdigestは docs/shared-spec と連携仕様で照合する。
+現行の通常公開GAS v108。版とdigestは docs/shared-spec と連携仕様で照合する。
 
 送信先は既存GAS_API_URL、action=requestResearch、requestType=complete_card。既存のexact VersionKeyとPrimary/Tを送り、missing_fieldsやsourceをクライアントで捏造しない。RESEARCH_API_ENABLEDはfalse時だけ停止、RESEARCH_DRY_RUNはtrue時だけpreview。
 

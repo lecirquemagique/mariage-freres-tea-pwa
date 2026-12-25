@@ -2,7 +2,7 @@
 // Local validation only. No Google/GitHub clients, network calls, or write adapters.
 const crypto=require('node:crypto');
 const STATES=['未確認','掲載中','公式掲載なし','公式掲載終了'];
-const TEA=['黒茶','青茶','緑茶','白茶','黄茶','後発酵茶','プーアル茶','抹茶','ルイボス','ティザン','マテ','インフュージョン'];
+const TEA=['紅茶','青茶','緑茶','白茶','黄茶','後発酵茶','プーアル茶','抹茶','ルイボス','ティザン','マテ','インフュージョン'];
 const SHA=/^[a-f0-9]{40}$/;
 const KEYS=['registry_schema_version','spec_version','runtime_commit','gas_version','spec_commit','spec_url','bundle_url','spec_digest','updated_at_utc','effective_at_utc','last_verified_at_utc','approval_status','approved_by','approved_at_utc','deployment_status','sheet_registry_status','consumer_major','master_header_digest','images_policy','legacy_policy','sales_policy','write_policy'];
 function check(ok,message){if(!ok)throw Error(message);}
