@@ -840,7 +840,7 @@ let researchConfirmation=null;
 const MAJOR_REGIONS=['ダージリン','アッサム'];
 const TIME_OPTIONS=['朝','昼','午後','夜'];
 
-const TEA_TYPE_ORDER=["黒茶","青茶","緑茶","白茶","黄茶","後発酵茶","プーアル茶","抹茶","ルイボス","ティザン","マテ","インフュージョン"];
+const TEA_TYPE_ORDER=["紅茶","青茶","緑茶","白茶","黄茶","後発酵茶","プーアル茶","抹茶","ルイボス","ティザン","マテ","インフュージョン"];
 
 const C=window.MF_APP_CONFIG||{};
 
@@ -1003,11 +1003,11 @@ function fill(id,a){
 
 
 // Tea tags have their own grammar. Never split the middle dot used by other taxonomies.
-function teaTypeVocabulary() { return ["黒茶","青茶","緑茶","白茶","黄茶","後発酵茶","プーアル茶","抹茶","ルイボス","ティザン","マテ","インフュージョン"]; }
+function teaTypeVocabulary() { return ["紅茶","青茶","緑茶","白茶","黄茶","後発酵茶","プーアル茶","抹茶","ルイボス","ティザン","マテ","インフュージョン"]; }
 function normalizeTeaType(value) {
   var raw = String(value || '').trim();
   var key = raw.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
-  var aliases = {"紅茶":"黒茶","black tea":"黒茶","thé noir":"黒茶","the noir":"黒茶","smoky tea":"黒茶","smoky teas":"黒茶","oolong":"青茶","烏龍茶":"青茶","ウーロン茶":"青茶","blue tea":"青茶","thé bleu":"青茶","the bleu":"青茶","green tea":"緑茶","thé vert":"緑茶","white tea":"白茶","thé blanc":"白茶","yellow tea":"黄茶","thé jaune":"黄茶","rooibos":"ルイボス","チザン":"ティザン","tisane":"ティザン","fruit tea":"ティザン","fruit teas":"ティザン","フルーツティー":"ティザン","ハーブティー":"ティザン","ハーブ":"ティザン","maté":"マテ","mate":"マテ","infusion":"インフュージョン","herbal tea":"インフュージョン"};
+  var aliases = {"black tea":"紅茶","thé noir":"紅茶","the noir":"紅茶","dark tea":"後発酵茶","heicha":"後発酵茶","hei cha":"後発酵茶","thé sombre":"後発酵茶","the sombre":"後発酵茶","pu-erh":"プーアル茶","pu erh":"プーアル茶","puerh":"プーアル茶","pu'erh":"プーアル茶","oolong":"青茶","烏龍茶":"青茶","ウーロン茶":"青茶","blue tea":"青茶","thé bleu":"青茶","the bleu":"青茶","green tea":"緑茶","thé vert":"緑茶","white tea":"白茶","thé blanc":"白茶","yellow tea":"黄茶","thé jaune":"黄茶","rooibos":"ルイボス","チザン":"ティザン","tisane":"ティザン","fruit tea":"ティザン","fruit teas":"ティザン","フルーツティー":"ティザン","ハーブティー":"ティザン","ハーブ":"ティザン","maté":"マテ","mate":"マテ","infusion":"インフュージョン","herbal tea":"インフュージョン"};
   if (teaTypeVocabulary().indexOf(raw) >= 0) return raw;
   return Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : '';
 }
@@ -1544,7 +1544,7 @@ function render(){
       const missing=MFTeaCard.missingInfo(r).map(x=>x==='現在公式説明なし'?'公式説明なし':x);
       const description=String(r['現在の公式説明']||r['黒い本説明']||'').trim();
       const tags=[...new Set([
-        ...[...parseTeaTypes(r['茶種タグ']).tags,...parseTeaTypes(r['茶種タグ']).unknown].slice(0,1),...sp(r['産地・国']).slice(0,1),
+        ...[...parseTeaTypes(r['茶種タグ']).tags,...parseTeaTypes(r['茶種タグ']).unknown],...sp(r['産地・国']).slice(0,1),
         ...sp(r['産地・地域／茶園']).slice(0,1),...sp(r['香味大分類']).map(MFAromaFilter.major).slice(0,2),
         ...MFAromaFilter.tags(r['香味詳細タグ'],'detail').slice(0,2)
       ])].slice(0,6);

@@ -1,4 +1,4 @@
-const CACHE = 'mf-tea-pwa-v1-12-aroma-rules';
+const CACHE = 'mf-tea-pwa-v1-13-tea-types';
 const CORE = [
   './',
   './index.html',

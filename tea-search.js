@@ -26,7 +26,7 @@
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
   const aliases = new Map(synonyms.flatMap(group => group.map(term => [normalize(term), group.map(normalize)])));
   function matches(row, query, fields) {
-    const terms = normalize(query).trim().split(/\s+/u).filter(Boolean);
+    const terms = normalize(query).replace(/\b(?:black tea|the noir)\b/g,'紅茶').trim().split(/\s+/u).filter(Boolean);
     const values = fields.map(field => normalize(row[field]));
     if (['はい','yes','true','1','推奨'].includes(normalize(row['ミルクティー推奨']))) values.push('ミルク');
     return terms.every(term => (aliases.get(term) || [term]).some(alias => values.some(value => value.includes(alias))));
