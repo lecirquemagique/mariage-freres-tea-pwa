@@ -352,66 +352,59 @@
       border-radius:6px
     }
 
-    .visuals{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      background:#090908;
-      min-height:0;
-      border-bottom:1px solid #3f301a
-    }
-
-    .visuals.one{
-      grid-template-columns:1fr
-    }
-
-    .visuals:empty{
-      display:none
-    }
-
     .tea-img{
       width:100%;
-      aspect-ratio:16/7;
-      object-fit:cover;
       display:block;
-      background:#0b0b0a
+      object-fit:contain;
+      border-radius:8px
     }
 
     .body{
-      padding:16px 16px 18px;
+      padding:14px 14px 16px;
       position:relative;
       z-index:1
     }
 
     .ref{
-      display:inline-block;
       color:#f0d18e;
       font-family:Georgia,"Times New Roman",serif;
       font-weight:700;
       font-size:12px;
       border:1px solid #745b2c;
-      padding:3px 6px;
+      padding:4px 7px;
       border-radius:4px;
-      margin-right:5px
+      overflow-wrap:anywhere
     }
+    .ref summary{cursor:pointer;list-style:none;min-height:0;padding:0}
+    .ref summary::-webkit-details-marker{display:none}
+    .ref summary:after{content:' ▾';font-size:10px}
+    .ref[open] summary:after{content:' ▴'}
+    .version-key{display:block;margin-top:4px;color:#d2c6b1;font-weight:400}
 
     .name{
+      display:block;
+      overflow-wrap:anywhere;
       font:700 19px/1.25 Georgia,"Times New Roman",serif;
       color:#f4dfad
     }
 
-    .tags{
+    .tags,.card-meta,.sales-badges{
       display:flex;
-      gap:5px;
+      align-items:center;
+      gap:6px;
       flex-wrap:wrap;
-      margin:10px 0
+      min-width:0;
+      overflow-wrap:anywhere
     }
+    .card-meta,.tags{margin-top:8px}
+    .card-meta .tag{color:#f1dbad;background:#2c2213;border-color:#73592d}
 
     .sales-format-icons{
       display:flex;
       gap:6px;
       flex-wrap:wrap;
       align-items:center;
-      margin:9px 0 0
+      margin:0
     }
 
     .sales-format-icon{
@@ -425,7 +418,7 @@
     }
 
     .name-ja{
-      margin:5px 0 0;
+      margin:3px 0 0;
       font-size:12px;
       line-height:1.45;
       letter-spacing:.03em;
@@ -437,11 +430,10 @@
       border:1px solid #4d3c23;
       border-radius:5px;
       padding:4px 7px;
-      font-size:10px;
+      font-size:11px;
       color:#d9cdb5
     }
 
-    .sales-badges{display:flex;gap:5px;margin:5px 0 8px;flex-wrap:wrap}
     .sales-badge{font-size:10px;color:#b9ab91;border:1px solid #4d3c23;border-radius:4px;padding:2px 5px}
     .sales-migration-notice{font-size:11px;color:#b9ab91;margin:6px 0 0}
 
@@ -458,20 +450,14 @@
       color:#d2c6b1
     }
 
-    .facts{
-      display:flex;
-      gap:6px;
-      flex-wrap:wrap;
-      margin-top:12px
-    }
-
     .fact{
-      font-size:10px;
-      border:1px solid #6b522a;
-      border-radius:4px;
-      padding:4px 6px;
-      color:#e1c98d;
-      background:#15110c
+      font-size:11px;
+      line-height:1.4;
+      border:1px solid #5f5036;
+      border-radius:12px;
+      padding:4px 8px;
+      color:#e6d3ad;
+      background:#282217
     }
 
     .empty{
@@ -573,9 +559,6 @@
         border-radius:9px
       }
 
-      .visuals{
-        grid-template-columns:1fr 1fr
-      }
     }
 
     @media(max-width:480px){
@@ -645,8 +628,6 @@
     #meta{font-size:13px}
     details.section>summary:before{content:'▸'}
     details.section[open]>summary:before{content:'▾'}
-    .name{display:block;margin:9px 0;overflow-wrap:anywhere}
-    .visuals{margin:12px 0;border-radius:6px;overflow:hidden}
     .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
     .card-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #79613b;border-radius:6px;color:#f4dfad;background:#201a12;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
     .card-button:disabled{opacity:.5;cursor:not-allowed}
@@ -668,25 +649,25 @@
     .tea-img[hidden]{display:none}
     .image-unavailable:not([hidden]){display:flex;align-items:center;justify-content:center;min-height:74px;padding:10px;font-size:11px;color:#c5bca9}
   /* Card hierarchy: identity, availability, content, missing information, actions. */
-    .card .sales-badges{margin:12px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .card-status{font-size:12px;line-height:1.6;font-weight:600}
     .status-sale{color:#b7d8b3}.status-waiting{color:#eccc8b}.status-unlisted,.status-unknown{color:#c6bda9}.status-ended{color:#ddb1a6}
     .old-version{font-size:10px;border:1px solid #64563d;border-radius:3px;padding:1px 5px;color:#bfb39b}
-    .card .card-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:7px;margin:12px 0 0}
-    .card .card-button{font-size:12px;padding:9px 6px}
+    .card .card-actions{gap:7px;margin:10px 0 0}
+    .card .card-button{flex:1 1 120px;font-size:13px;padding:9px 6px}
     .official-button{background:#d5b477;color:#20180d}
-    .no-official-url{display:flex;align-items:center;justify-content:center;font-size:11px;color:#b1a38a}
-    .card .visuals{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:5px;border:0;background:transparent}
-    .card .visuals.one{grid-template-columns:1fr}
-    .tea-image-slot{position:relative;min-width:0;background:#090908;border-radius:5px;overflow:hidden}
-    .card .tea-img{height:125px;aspect-ratio:auto;object-fit:cover}
-    .card .visuals.one .tea-img{height:145px;object-fit:contain}
-    .image-caption{position:absolute;bottom:5px;left:6px;padding:2px 5px;border-radius:3px;background:#111b;color:#f0e2c7;font-size:10px}
-    .original-image{display:block;margin:-5px 0 10px;text-align:right;font-size:10px;color:#bfb095}
-    .card .desc{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:12px 0 0}
-    .card .missing-info{margin-top:15px;padding-top:10px;border-top:1px solid #463822;color:#dfd0b4;font-size:12px;line-height:1.7}
-    .card .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-    .card .fact{font-size:11px;line-height:1.4;padding:4px 8px;border-radius:12px;background:#282217;border-color:#5f5036;color:#e6d3ad}
+    .visuals{position:relative;margin-top:10px}
+    .original-image{display:block;border-radius:8px}
+    .original-image:focus-visible{outline:2px solid #e9c581;outline-offset:3px}
+    .leaf .tea-img{aspect-ratio:1.85;object-fit:cover}
+    .liquor{width:40%;margin:auto}
+    .liquor .tea-img{aspect-ratio:1;filter:drop-shadow(0 2px 4px #0006)}
+    .visuals.pair{padding-bottom:6%}
+    .pair .liquor{position:absolute;bottom:0;right:3%;width:30%}
+    @media(max-width:700px){
+      .pair .leaf .tea-img{aspect-ratio:1.85 / 0.75}
+    }
+    .card .desc{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:9px 0 0}
+    .card .missing-info{margin-top:7px;color:#b9ab91;font-size:11px;line-height:1.5}
     #list{align-items:start}
     @media(min-width:900px){
       #list.wrap{max-width:1480px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
@@ -967,9 +948,7 @@ function displayReference(row){
 }
 
 
-function renderSalesFormatIcons(row){
-  const codes=salesFormatCodes(row);
-
+function renderSalesFormatIcons(codes){
   if(!codes.length){
     return '';
   }
@@ -1556,38 +1535,55 @@ function render(){
   $('list').innerHTML=
     a.map(r=>{
       const media=MFTeaCard.images(r);
-      const leaf=imageUrl(media.leaf),liquor=imageUrl(media.liquor),original=imageUrl(media.original);
+      const leaf=imageUrl(media.leaf),liquor=imageUrl(media.liquor);
+      const originalId=media.original.startsWith('https://drive.google.com/')||!media.original.includes('/') ? driveId(media.original) : '';
+      const original=originalId ? 'https://drive.google.com/file/d/'+encodeURIComponent(originalId)+'/view' : media.original;
+      const ref=displayReference(r);
+      const formats=salesFormatCodes(r);
       const status=MFTeaCard.statusPresentation(r),url=MFTeaCard.officialUrl(r);
       const missing=MFTeaCard.missingInfo(r).map(x=>x==='現在公式説明なし'?'公式説明なし':x);
-      const description=String(r['現在の公式説明']||r['黒い本説明']||'').trim();
+      const description=String(r['現在の公式説明']||r['黒い本説明']||'');
+      const teaTypes=teaTypesForDisplay(r);
       const tags=[...new Set([
-        ...teaTypesForDisplay(r),...sp(r['産地・国']).slice(0,1),
+        ...sp(r['産地・国']).slice(0,1),
         ...sp(r['産地・地域／茶園']).slice(0,1),...sp(r['香味大分類']).map(MFAromaFilter.major).slice(0,2),
         ...MFAromaFilter.tags(r['香味詳細タグ'],'detail').slice(0,2)
       ])].slice(0,6);
       const facts=[yes(r['ミルクティー推奨'])&&'ミルク',yes(r['燻製茶'])&&'燻製',yes(r['水出し用ブレンド'])&&'水出し',yes(r['アイスティー推奨'])&&'アイスティー',yes(r['テインフリー'])&&'テインフリー'].filter(Boolean);
-      const picture=(src,label)=>src ? `<div class="tea-image-slot"><img class="tea-img" loading="lazy" src="${esc(src)}" alt="${esc(label)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="image-unavailable" hidden>${esc(label)}画像を読み込めません</span><span class="image-caption">${esc(label)}</span></div>` : '';
+      const picture=(src,label)=>`<img class="tea-img" loading="lazy" src="${esc(src)}" alt="${esc(label)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false;this.closest('.visuals').classList.remove('pair')"><span class="image-unavailable" hidden>${esc(label)}画像を読み込めません</span>`;
+      const leafPhoto=original
+        ? `<a class="original-image" aria-label="茶葉の元画像を開く" href="${esc(original)}" target="_blank" rel="noopener noreferrer">${picture(leaf,'茶葉')}</a>`
+        : picture(leaf,'茶葉');
       return `
         <article class="card" data-version-key="${esc(r.VersionKey)}">
           <div class="body">
-            <span class="ref" title="${esc('VersionKey: '+String(r.VersionKey||'')+' / Primary Reference: '+String(r['Primary Reference']||''))}">${esc(displayReference(r))}${r.VersionKey?` · ${esc(r.VersionKey)}`:''}</span>
             <span class="name">${esc(MFTeaCard.displayName(r))}</span>
             ${r['カタカナ表記']?`<div class="name-ja">${esc(r['カタカナ表記'])}</div>`:''}
-            <div class="sales-badges" aria-label="販売・掲載状態">
-              <span class="card-status status-${status.type}"><span aria-hidden="true">${status.symbol}</span> ${esc(status.label)}</span>
-              ${MFSalesState.badges(r,R).filter(label=>label!=='旧版'&&label!==status.label).map(label=>`<span class="sales-badge">${esc(label)}</span>`).join('')}
-              ${MFSalesState.isOldVersion(r,R)?'<span class="old-version">旧版</span>':''}
+            <div class="card-meta">
+              ${r.VersionKey && r.VersionKey!==ref
+                ? `<details class="ref"><summary title="VersionKeyを確認">${esc(ref)}</summary><span class="version-key">${esc(r.VersionKey)}</span></details>`
+                : `<span class="ref">${esc(ref)}</span>`}
+              ${teaTypes.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+              <div class="sales-badges" aria-label="販売・掲載状態">
+                <span class="card-status status-${status.type}"><span aria-hidden="true">${status.symbol}</span> ${esc(status.label)}</span>
+                ${MFSalesState.badges(r,R).filter(label=>label!=='旧版'&&label!==status.label).map(label=>`<span class="sales-badge">${esc(label)}</span>`).join('')}
+                ${MFSalesState.isOldVersion(r,R)?'<span class="old-version">旧版</span>':''}
+              </div>
             </div>
 
-            ${leaf||liquor?`<div class="visuals ${leaf&&liquor?'':'one'}">${picture(leaf,'茶葉')}${picture(liquor,'水色')}</div>`:''}
-            ${leaf&&original&&/^https?:\/\//.test(original)?`<a class="original-image" href="${esc(original)}" target="_blank" rel="noopener noreferrer">茶葉の元画像 ↗</a>`:''}
-            ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
-            ${renderSalesFormatIcons(r)}
-            ${facts.length?`<div class="facts">${facts.map(t=>`<span class="fact">${esc(t)}</span>`).join('')}</div>`:''}
-            ${description?`<div class="desc">${esc(description)}</div>`:''}
+            ${leaf||liquor?`<div class="visuals ${leaf&&liquor?'pair':''}">
+              ${leaf?`<div class="leaf">${leafPhoto}</div>`:''}
+              ${liquor?`<div class="liquor">${picture(liquor,'水色')}</div>`:''}
+            </div>`:''}
+            ${tags.length||facts.length||formats.length?`<div class="tags">
+              ${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+              ${facts.map(t=>`<span class="fact">${esc(t)}</span>`).join('')}
+              ${renderSalesFormatIcons(formats)}
+            </div>`:''}
+            ${description.trim()?`<div class="desc">${esc(description)}</div>`:''}
             ${missing.length?`<div class="missing-info" aria-label="不足情報">不足：${esc(missing.map(t=>t.replace(/なし$/,'')).join('・'))}</div>`:''}
             <div class="card-actions">
-              ${url?`<a class="card-button official-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">公式ページ ↗</a>`:'<span class="no-official-url">公式URL未取得</span>'}
+              ${url?`<a class="card-button official-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">公式ページ ↗</a>`:''}
               <button type="button" class="card-button research-button" data-version-key="${esc(r.VersionKey)}" ${typeof r.VersionKey!=='string'||!r.VersionKey.trim()||R.filter(x=>x.VersionKey===r.VersionKey).length!==1?'disabled':''}>情報を補完</button>
             </div>
           </div>

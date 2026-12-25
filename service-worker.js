@@ -1,4 +1,4 @@
-const CACHE = 'mf-tea-pwa-v1-14-post-fermented-tea';
+const CACHE = 'mf-tea-pwa-v1-15-compact-tea-card';
 const CORE = [
   './',
   './index.html',
